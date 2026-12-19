@@ -168,6 +168,9 @@ html[data-theme="dark"] .fchip.on{color:#17200f}
 .hg-search{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--border2);background:var(--card);color:var(--ink);font-size:1rem}
 .hg-search::placeholder{color:var(--ink3)}
 .hg-count{font-size:.9rem;color:var(--ink3);margin:4px 0 12px}
+.hg-idq{display:grid;gap:14px}
+.hg-id-why{display:block;margin-top:6px;font-size:.84rem;line-height:1.35}
+.hg-id-why mark{background:var(--warn-pale,#f5e9c8);color:inherit;padding:0 2px;border-radius:3px}
 .hg-empty{padding:30px;text-align:center;color:var(--ink3);border:1px dashed var(--border2);border-radius:var(--r)}
 .hg-empty-art{display:block;width:110px;height:auto;margin:0 auto 10px;color:var(--sage-dk);opacity:.85}
 .hg-vign{float:right;width:140px;margin:4px 6px 10px 18px;color:var(--sage-dk)}
@@ -386,14 +389,16 @@ textarea.hg-search{font:inherit;resize:vertical}
 </nav>
 <div id="hg-more" class="hg-sheet-wrap"><div class="hg-sheet" role="dialog" aria-label="More"><div class="hg-sheet-grab"></div>
   <button type="button" onclick="hgMore(false);nav('#/finder')"><span>🔎</span>Plant finder</button>
+  <button type="button" onclick="hgMore(false);nav('#/identify')"><span>🔍</span>What plant is this?</button>
   <button type="button" onclick="hgMore(false);nav('#/tools')"><span>🧰</span>Tools</button>
+  <button type="button" onclick="hgMore(false);nav('#/quiz')"><span>🏅</span>Quiz levels</button>
   <button type="button" onclick="hgMore(false);nav('#/sources')"><span>📚</span>Sources</button>
   <button type="button" onclick="hgMore(false);nav('#/help')"><span>❓</span>Help and FAQ</button>
   <button type="button" onclick="hgThemeCycle()"><span class="hg-theme-i">🖥️</span><span class="hg-theme-n">Theme: Auto</span></button>
 </div></div>
 <script data-file="data/core.js">
 // One namespace for all data and settings. Data blocks below fill it.
-var HG = globalThis.HG = { version: '1.11.1', built: '2026-11-30' };
+var HG = globalThis.HG = { version: '1.12.0', built: '2026-12-19' };
 </script>
 <script data-file="data/sources.js">
 // ═══ SOURCES. checked: "verified" = read during an update and matches the entry; "cited" = named but not re-read; "approx" = general knowledge ═══
@@ -407,6 +412,7 @@ HG.sources = [
   { id:'aspca-begonia', title:'Begonia', publisher:'ASPCA', url:'https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/begonia', type:'toxicity', checked:'verified' },
   { id:'aspca-bop', title:'Bird of Paradise Flower', publisher:'ASPCA', url:'https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/bird-paradise-flower', type:'toxicity', checked:'verified' },
   { id:'aspca-philodendron', title:'Red Princess (Philodendron)', publisher:'ASPCA', url:'https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/red-princess', type:'toxicity', checked:'verified', note:'The page lists the plant under Philodendron bipennifolium.' },
+  { id:'aspca-weepingfig', title:'Weeping Fig (Ficus sp.)', publisher:'ASPCA', url:'https://www.aspca.org/node/5512', type:'toxicity', checked:'verified', note:'Read 18 Dec 2026: lists the genus, Ficus sp., as toxic to dogs, cats and horses.' },
   { id:'aspca-ficus', title:'Indian Rubber Plant (Ficus benjamina)', publisher:'ASPCA', url:'https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/indian-rubber-plant', type:'toxicity', checked:'verified', note:'Covers Ficus benjamina, not Ficus elastica.' },
   { id:'umn-light', title:'Light requirements for houseplants', publisher:'University of Minnesota Extension', url:'https://extension.umn.edu/planting-and-growing-guides/light-requirements-houseplants', type:'extension', checked:'verified' },
   { id:'mu-light', title:'Lighting Indoor Houseplants (G6515)', publisher:'University of Missouri Extension', url:'https://extension.missouri.edu/publications/g6515', type:'extension', checked:'verified' },
@@ -516,7 +522,16 @@ HG.sources = [
   { id:'ncsu-trigona', title:'Euphorbia trigona', publisher:'NC State Extension Plant Toolbox', url:'https://plants.ces.ncsu.edu/plants/euphorbia-trigona/', type:'extension', checked:'verified', note:'Read 20 Nov 2026.' },
   { id:'aspca-easter-lily', title:'Easter Lily', publisher:'ASPCA', url:'https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/easter-lily', type:'toxicity', checked:'verified' },
   { id:'aspca-lilies', title:'Which Lilies Are Toxic to Pets?', publisher:'ASPCA', url:'https://www.aspca.org/news/which-lilies-are-toxic-pets', type:'toxicity', checked:'verified', note:'Read 19 Nov 2026.' },
-  { id:'aspca-kalanchoe', title:'Kalanchoe', publisher:'ASPCA', url:'https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/kalanchoe', type:'toxicity', checked:'verified' }
+  { id:'aspca-kalanchoe', title:'Kalanchoe', publisher:'ASPCA', url:'https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/kalanchoe', type:'toxicity', checked:'verified' },
+  { id:'ncsu-cissus', title:'Cissus alata', publisher:'NC State Extension Plant Toolbox', url:'https://plants.ces.ncsu.edu/plants/cissus-alata/', type:'extension', checked:'verified', note:'Read 19 Dec 2026.' },
+  { id:'ncsu-tirucalli', title:'Euphorbia tirucalli', publisher:'NC State Extension Plant Toolbox', url:'https://plants.ces.ncsu.edu/plants/euphorbia-tirucalli/common-name/pencil-cactus/', type:'extension', checked:'verified', note:'Read 19 Dec 2026.' },
+  { id:'ncsu-daigremontiana', title:'Kalanchoe daigremontiana', publisher:'NC State Extension Plant Toolbox', url:'https://plants.ces.ncsu.edu/plants/kalanchoe-daigremontiana/', type:'extension', checked:'verified', note:'Read 19 Dec 2026.' },
+  { id:'ncsu-involucrata', title:'Pilea involucrata', publisher:'NC State Extension Plant Toolbox', url:'https://plants.ces.ncsu.edu/plants/pilea-involucrata/', type:'extension', checked:'verified', note:'Read 19 Dec 2026.' },
+  { id:'ncsu-episcia', title:'Episcia cupreata', publisher:'NC State Extension Plant Toolbox', url:'https://plants.ces.ncsu.edu/plants/episcia-cupreata/', type:'extension', checked:'verified', note:'Read 19 Dec 2026.' },
+  { id:'aspca-grapeivy', title:'Grape Ivy', publisher:'ASPCA', url:'https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/grape-ivy', type:'toxicity', checked:'verified' },
+  { id:'aspca-pencil', title:'Pencil Cactus', publisher:'ASPCA', url:'https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/pencil-cactus', type:'toxicity', checked:'verified' },
+  { id:'aspca-friendship', title:'Friendship Plant', publisher:'ASPCA', url:'https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/friendship-plant', type:'toxicity', checked:'verified' },
+  { id:'aspca-flameviolet', title:'Flame African Violet (Episcia reptans)', publisher:'ASPCA', url:'https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/flame-african-violet', type:'toxicity', checked:'verified', note:'Covers Episcia reptans, not Episcia cupreata.' }
 ];
 </script>
 <script data-file="data/reference.js">
@@ -551,9 +566,15 @@ HG.VIDEOS = {
   'rhs-fiddle':{ id:'8cqIbnBBgqk', title:'How to care for your Fiddle Leaf Fig', channel:'RHS - Royal Horticultural Society', checked:'2026-11-19' },
   'rhs-light':{ id:'Tv8NxVRZX78', title:'How to get the right light for your houseplants', channel:'RHS - Royal Horticultural Society', checked:'2026-11-19' },
   'rhs-water':{ id:'XJGet_aaVPw', title:'When should I water my houseplant? (Busting Houseplant Myths)', channel:'RHS - Royal Horticultural Society', checked:'2026-11-19' },
-  'rhs-terrarium':{ id:'uYaIuSguXSc', title:'How to create your first terrarium (Houseplant 101)', channel:'RHS - Royal Horticultural Society', checked:'2026-11-19' }
+  'rhs-terrarium':{ id:'uYaIuSguXSc', title:'How to create your first terrarium (Houseplant 101)', channel:'RHS - Royal Horticultural Society', checked:'2026-11-19' },
+  'rhs-peace':{ id:'UxP6M3HQ7Oo', title:'How to care for your Peace Lily', channel:'RHS - Royal Horticultural Society', checked:'2026-12-19' },
+  'rhs-tips':{ id:'O5NmepUEV7Q', title:'Top tips to care for your houseplants (Houseplant 101)', channel:'RHS - Royal Horticultural Society', checked:'2026-12-19' },
+  'rhs-propagate':{ id:'bHXc4MAONRM', title:'How to propagate houseplants (Houseplant 101)', channel:'RHS - Royal Horticultural Society', checked:'2026-12-19' },
+  'rhs-winter':{ id:'kwrAilGfN50', title:'Winter care for houseplants', channel:'RHS - Royal Horticultural Society', checked:'2026-12-19' }
 };
-HG.LEARN_VIDEO = { light:'rhs-light', water:'rhs-water', humidity:'rhs-terrarium' };
+// A Learn tab can show more than one video: list the keys in order. Labels: HG.LEARN_VIDEO_LABEL, else '▶️ Video'.
+HG.LEARN_VIDEO = { light:['rhs-light','rhs-tips'], water:'rhs-water', humidity:'rhs-terrarium', seasons:'rhs-winter' };
+HG.LEARN_VIDEO_LABEL = { 'rhs-terrarium':'▶️ Video: building a terrarium', 'rhs-tips':'▶️ Video: top care tips', 'rhs-winter':'▶️ Video: winter care' };
 HG.APPS = { 'living-water':{ name:'Living Water', url:'https://beneathtrees.org/Living_Water/', why:'Planted aquariums without filters, where aquatic plants do the cleaning.' },
             'shrimp-shelf':{ name:'The Shrimp Shelf', url:'https://beneathtrees.org/The_Shrimp_Shelf/', why:'Plants, mosses and botanicals for shrimp tanks.' },
             'field-guide':{ name:'Microscopic Life Field Guide', url:'https://beneathtrees.org/Microscopy_Guide/', why:'The soil life in your pots under a microscope: springtails, mites, nematodes and fungus gnat larvae.' } };
@@ -696,7 +717,7 @@ HG.plants = [
   pests:['mealybugs','mites'], problems:['Brown tips from salt buildup, overfeeding or dry air'],
   tips:['It droops dramatically when dry and perks up after watering, but repeated wilting stresses it.','Keep it a little pot-bound; repot in February or March if needed.','Wipe the leaves with a damp cloth.'],
   deeper:'Despite the name it is not a true lily. True lilies (Lilium) are dangerous to cats in tiny amounts; peace lilies cause mouth irritation instead, but they are still toxic.',
-  links:[], photo:{wiki:'Spathiphyllum', alt:['Spathiphyllum wallisii']}, sources:['ncsu-peace','aspca-peace']
+  video:'rhs-peace', links:[], photo:{wiki:'Spathiphyllum', alt:['Spathiphyllum wallisii']}, sources:['ncsu-peace','aspca-peace']
 },
 {
   id:'cast-iron-plant', name:'Cast iron plant', aka:['Iron plant','Barroom plant'], sci:'Aspidistra elatior', family:'Asparagaceae',
@@ -805,12 +826,12 @@ HG.plants = [
   soil:'standard', feed:'Not stated in the source.',
   propagation:['stem-water','stem-soil'], propNote:'Stem cuttings; wear gloves because of the sap.',
   native:'Tropical western and central Africa',
-  pets:{cats:'notlisted', dogs:'notlisted', principle:'Stated by NC State Extension as insoluble calcium oxalates', signs:'Mouth irritation, drooling, vomiting', basis:'Not on the ASPCA list. NC State Extension lists it as toxic to cats and dogs if eaten, so treat it as toxic.', treat:'toxic'},
+  pets:{cats:'notlisted', dogs:'notlisted', principle:'Stated by NC State Extension as insoluble calcium oxalates', signs:'Mouth irritation, drooling, vomiting', basis:'The ASPCA lists the fig genus (Ficus sp., under Weeping Fig) as toxic to cats and dogs, but has no separate entry for this species. NC State Extension lists it as toxic to cats and dogs if eaten, so treat it as toxic.', treat:'toxic'},
   people:{level:'low', note:'Sap can irritate skin.'},
   pests:['scale','aphids','mealybugs','thrips','spider-mites'], problems:['Leaf drop after moves, drafts or watering changes','Leaf scorch from direct sun','Brown spots from temperature swings'],
   tips:['Pick a bright spot and leave it there: it dislikes being moved.','Can summer on a sheltered patio and come back in before cold weather.'],
   deeper:'Its reputation for being fussy is mostly about change: new light, a new room or a different watering rhythm often causes leaf drop for a few weeks.',
-  video:'rhs-fiddle', links:[], photo:{wiki:'Ficus lyrata'}, sources:['ncsu-fiddle','aspca-cats','aspca-dogs']
+  video:'rhs-fiddle', links:[], photo:{wiki:'Ficus lyrata'}, sources:['ncsu-fiddle','aspca-cats','aspca-dogs','aspca-weepingfig']
 },
 {
   id:'rubber-plant', name:'Rubber plant', aka:['Indian rubber plant','Rubber tree'], sci:'Ficus elastica', family:'Moraceae (fig family)',
@@ -822,7 +843,7 @@ HG.plants = [
   soil:'standard', feed:'Not stated in the source.',
   propagation:['layering','stem-soil'], propNote:'Air layering is the classic method; cuttings also work.',
   native:'Southeast Asia, from Nepal to China and western Malesia',
-  pets:{cats:'notlisted', dogs:'notlisted', signs:'Not stated', basis:'Not on the ASPCA list (its relative Ficus benjamina is listed as toxic). NC State Extension tags it as a problem for cats and dogs, so treat it as toxic.', treat:'toxic'},
+  pets:{cats:'notlisted', dogs:'notlisted', signs:'Not stated', basis:'The ASPCA lists the fig genus (Ficus sp., under Weeping Fig) as toxic to cats and dogs, but has no separate entry for this species. Its “Indian Rubber Plant” entry is Ficus benjamina, not this plant. NC State Extension tags it as a problem for cats and dogs, so treat it as toxic.', treat:'toxic'},
   people:{level:null, note:'Cut leaves drip a milky sap.'},
   pests:['mealybugs','scale','spider-mites'], problems:['Leaf drop from overwatering, cold or drafts','Yellowing of lower leaves (normal with age)'],
   tips:['Keep it in one place, away from drafts.','Prune the main stem for a bushier plant, or leave it for a tree shape.','Wipe dust off with a damp cloth.'],
@@ -834,7 +855,7 @@ HG.plants = [
     {name:'Tineke', v:true, note:'Green and cream or pale yellow variegated leaves.'},
     {name:'Red Ruby', v:true, note:'Green leaves splashed with purple, red and white; reddish pink stems.'},
     {name:'Tricolor', v:true, note:'Cream, pink and green leaves, up to 6 ft.'}]},
-  links:[], photo:{wiki:'Ficus elastica'}, sources:['ncsu-rubber','aspca-ficus']
+  links:[], photo:{wiki:'Ficus elastica'}, sources:['ncsu-rubber','aspca-ficus','aspca-weepingfig']
 },
 {
   id:'bird-of-paradise', name:'Bird of paradise', aka:['Crane flower','Bird’s tongue flower'], sci:'Strelitzia reginae', family:'Strelitziaceae',
@@ -854,7 +875,7 @@ HG.plants = [
   links:[], photo:{wiki:'Strelitzia reginae'}, sources:['ncsu-bop','aspca-bop']
 },
 {
-  id:'boston-fern', name:'Boston fern', aka:['Sword fern'], sci:'Nephrolepis exaltata', family:'Polypodiaceae',
+  id:'boston-fern', name:'Boston fern', aka:['Sword fern'], sci:'Nephrolepis exaltata', family:'Nephrolepidaceae (sword fern family)',
   group:'statement', difficulty:'moderate', habit:'trailing', size:'2 to 3 ft tall and wide', growth:'fast',
   light:{min:2, best:3, direct:'avoid', note:'Bright, indirect light.'},
   water:{style:'moist', note:'Keep the soil moist and never let it dry out. Water less in winter, when growth slows and soggy soil can rot the roots.'},
@@ -1513,12 +1534,12 @@ HG.plants = [
   soil:'standard', feed:'Lightly after new shoots form and again at the end of summer.',
   propagation:['stem-soil'], propNote:'Stem cuttings.',
   native:'Southeast Asia to northern Australia and the southwestern Pacific',
-  pets:{cats:'toxic', dogs:'toxic', principle:'Ficin (a proteolytic enzyme) and psoralen (ficusin)', signs:null, basis:'ASPCA (as Fig, Weeping Fig and Indian Rubber Plant, Ficus benjamina).'},
+  pets:{cats:'toxic', dogs:'toxic', principle:'Ficin (a proteolytic enzyme) and psoralen (ficusin)', signs:null, basis:'ASPCA (as Fig, Weeping Fig and Indian Rubber Plant, Ficus benjamina; its Weeping Fig entry covers the whole genus).'},
   people:{level:null, note:'Not stated in the source.'},
   pests:['scale','aphids','mealybugs','thrips','spider-mites'], problems:['Leaf drop after a move or a change in light','Dieback and leaf spots'],
   tips:['Choose its spot carefully and leave it there.','Prune lightly for shape in late autumn or winter.','Dwarf forms suit smaller rooms.'],
   deeper:'Leaf drop after a move is a normal adjustment: it sheds leaves grown for the old light and grows new ones for the new spot. Keep care steady and it usually recovers in a few weeks.',
-  links:[], photo:{wiki:'Ficus benjamina', inat:'Ficus benjamina'}, sources:['ncsu-benjamina','aspca-ficus','aspca-cats','aspca-dogs']
+  links:[], photo:{wiki:'Ficus benjamina', inat:'Ficus benjamina'}, sources:['ncsu-benjamina','aspca-ficus','aspca-cats','aspca-dogs','aspca-weepingfig']
 },
 {
   id:'asparagus-fern', name:'Asparagus fern', aka:['Sprengeri fern','Emerald fern','Lace fern'], sci:'Asparagus densiflorus (Sprengeri Group)', family:'Asparagaceae (asparagus family)',
@@ -1719,7 +1740,7 @@ HG.plants = [
   links:[], photo:{wiki:'Euphorbia milii', inat:'Euphorbia milii'}, sources:['ncsu-milii','aspca-cats','aspca-dogs']
 },
 {
-  id:'rabbits-foot-fern', name:'Rabbit’s foot fern', aka:['Hare’s foot fern','Squirrel’s foot fern','Lacy hare’s foot','Davallia'], sci:'Davallia fejeensis (Davallia solida var. fejeensis)', family:'Polypodiaceae',
+  id:'rabbits-foot-fern', name:'Rabbit’s foot fern', aka:['Hare’s foot fern','Squirrel’s foot fern','Lacy hare’s foot','Davallia'], sci:'Davallia fejeensis (Davallia solida var. fejeensis)', family:'Davalliaceae (some botanists include it in Polypodiaceae)',
   group:'collector', difficulty:'moderate', habit:'trailing', size:'Fronds 18 to 24 in long', growth:'medium',
   light:{min:2, best:2, direct:'avoid', note:'Good indirect light.'},
   water:{style:'moist', note:'Keep the potting mix moist, but let the top ½ inch dry between waterings.'},
@@ -2265,7 +2286,7 @@ HG.plants = [
   soil:'standard', feed:'Not stated in the source.',
   propagation:[], propNote:'Not stated in the source.',
   native:'Central and southern China and eastern Asia',
-  pets:{cats:'notlisted', dogs:'notlisted', signs:'Not described; the stems contain a milky sap', basis:'Not on the ASPCA list by this name (the ASPCA lists its relative Ficus benjamina as toxic). NC State Extension lists it as a problem for cats and dogs, so treat it as toxic.', treat:'toxic'},
+  pets:{cats:'notlisted', dogs:'notlisted', signs:'Not described; the stems contain a milky sap', basis:'The ASPCA lists the fig genus (Ficus sp., under Weeping Fig) as toxic to cats and dogs, but has no separate entry for this species. NC State Extension lists it as a problem for cats and dogs, so treat it as toxic.', treat:'toxic'},
   people:{level:null, note:'Not stated in the source. The stems contain a milky sap.'},
   pests:['scale','aphids','mealybugs','thrips','spider-mites'], problems:['Banded greenhouse thrips'],
   tips:['Prune it to keep it in bounds.','Small-leaved forms such as Minima suit terrariums and the top of a pot.'],
@@ -2275,7 +2296,7 @@ HG.plants = [
     {name:'Quercifolia', v:false, note:'Miniature oakleaf fig: very small, for containers or terrariums.'},
     {name:'Variegata', v:true, note:'Small heart-shaped leaves with wide white edges.'},
     {name:'Curly', v:true, note:'Curled leaves with a variegated stripe down the middle.'}]},
-  links:[], photo:{wiki:'Ficus pumila', inat:'Ficus pumila', file:'Ficus pumila.jpg'}, sources:['ncsu-pumila','aspca-cats','aspca-dogs']
+  links:[], photo:{wiki:'Ficus pumila', inat:'Ficus pumila', file:'Ficus pumila.jpg'}, sources:['ncsu-pumila','aspca-cats','aspca-dogs','aspca-weepingfig']
 },
 {
   id:'moses-in-the-cradle', name:'Moses-in-the-cradle', aka:['Tradescantia spathacea','Oyster plant','Boat lily','Moses in a basket','Rhoeo'], sci:'Tradescantia spathacea', family:'Commelinaceae (spiderwort family)',
@@ -2423,6 +2444,109 @@ HG.plants = [
   varieties:{source:'ncsu-trigona', prefix:'African milk tree', list:[
     {name:'Rubra', v:false, note:'Green stems edged in red, with maroon to bright red leaves.'}]},
   links:[], photo:{wiki:'Euphorbia trigona', inat:'Euphorbia trigona', file:'Tías-Yaiza - LZ-2-LZ-706 - Euphorbia trigona 02 ies.jpg'}, sources:['ncsu-trigona','aspca-cats','aspca-dogs']
+},
+{
+  id:'grape-ivy', name:'Grape ivy', aka:['Cissus rhombifolia','Venezuela treebine','Grape leaf ivy','Oak leaf ivy'], sci:'Cissus alata (also sold as Cissus rhombifolia)', family:'Vitaceae (grape family)',
+  group:'easy', difficulty:'easy', habit:'climbing', size:'Indoors a vine of several feet; outdoors 4 to 10 ft long and 3 to 6 ft wide', growth:'fast',
+  light:{min:1, best:3, direct:null, note:'Prefers bright, indirect light but tolerates a range of light, including heavy shade.'},
+  water:{style:'partial', note:'Let it dry out between waterings. Keep the moisture steady from spring to fall and water less in winter. Leaves can drop if it stays too wet or too dry.'},
+  humidity:{best:null, ok:'low', note:'Tolerates low humidity.'},
+  temp:{min:50, ideal:null, note:'Average to cool room temperatures; do not let it get below 50°F.'},
+  soil:'rich', feed:'Four times a year during the growing season. Dark green leaves mean it has enough.',
+  propagation:['stem-soil'], propNote:'Stem cuttings.',
+  native:'Mexico to Bolivia and Trinidad',
+  pets:{cats:'nontoxic', dogs:'nontoxic', basis:'ASPCA (as Grape Ivy, Cissus rhombifolia). NC State also tags it non-toxic for cats and dogs.'},
+  people:{level:null, note:'Not stated in the source.'},
+  pests:['mealybugs','spider-mites','scale'], problems:['Leaf spots and mildew','Leaf drop when too wet or too dry','Root rot'],
+  tips:['Prune to shape at any time.','Grow it in a hanging basket or on a trellis; it climbs by tendrils.','Water less in winter.'],
+  deeper:'Grape ivy is in the grape family and climbs by tendrils, like a grapevine. Its leaves are divided into three toothed leaflets. NC State now lists it as Cissus alata; plant tags and the ASPCA still use Cissus rhombifolia.',
+  varieties:{source:'ncsu-cissus', prefix:'Grape ivy', list:[
+    {name:'Ellen Danica', v:false, note:'Deeply lobed leaflets and a bushy habit.'},
+    {name:'Mandianna', v:false, note:'Climbing or trailing habit with thick stems.'}]},
+  links:[], photo:{wiki:'Cissus alata', inat:'Cissus alata', file:'Cissus rhombifolia.jpg'}, sources:['ncsu-cissus','aspca-grapeivy','aspca-cats','aspca-dogs']
+},
+{
+  id:'pencil-cactus', name:'Pencil cactus', aka:['Euphorbia tirucalli','Pencil tree','Milkbush','Sticks of fire','Finger tree'], sci:'Euphorbia tirucalli', family:'Euphorbiaceae (spurge family)',
+  group:'succulent', difficulty:'easy', habit:'upright', size:'Indoors usually 2 to 6 ft tall and 1 to 3 ft wide', growth:'slow',
+  light:{min:3, best:3, direct:'some', note:'Bright, indirect light or direct sun.'},
+  water:{style:'dry', note:'Indoors, water about every 1 to 2 weeks and let the soil dry out between waterings. Overwatering causes root rot; it is drought tolerant.'},
+  humidity:{best:null, ok:null, note:'Not stated in the source.'},
+  temp:{min:null, ideal:null, note:'Not stated for indoors. Outdoors it likes nights around 50°F and days around 75°F, and is hardy only in USDA zones 11 to 12.'},
+  soil:'gritty', feed:'Not stated in the source.',
+  propagation:['stem-soil','seed'], propNote:'Stem cuttings or seed. Wear gloves: the sap is toxic.',
+  native:'Madagascar (as stated by NC State Extension)',
+  pets:{cats:'toxic', dogs:'toxic', principle:'Irritant sap (latex); NC State names diterpene esters', signs:'Irritation of the mouth and stomach, sometimes vomiting', basis:'ASPCA (as Pencil Cactus, Euphorbia tirucalli), which notes it is generally overrated in toxicity. NC State Extension lists it as a problem for cats and dogs.'},
+  people:{level:'medium', note:'The milky sap can cause mild to severe skin rash; in the eyes it can cause temporary or permanent damage, and eating it can blister the mouth. Get medical help after eye contact or if it is eaten. Wear gloves and keep it away from children.'},
+  pests:['spider-mites','aphids','mealybugs'], problems:['Root rot from overwatering','Fungal and bacterial diseases'],
+  tips:['Wear gloves when handling it; the milky sap is toxic.','Keep it out of reach of children and pets.','Use a gritty, well-draining mix and water sparingly.'],
+  deeper:'It is not a cactus: it is a spineless spurge, and the white sap is the giveaway. In the wild it can become a tree about 30 ft tall with a heavy trunk. Its pencil-thick green branchlets carry only tiny leaves.',
+  varieties:{source:'ncsu-tirucalli', prefix:'Pencil cactus', list:[
+    {name:'Flame (Fire Sticks)', v:false, note:'Fleshy orange, red and pink stems with intense winter color.'},
+    {name:'Sticks of Fire', v:false, note:'Reddish-gold stems that fade to yellow in summer and turn red in winter; 4 to 8 ft tall.'}]},
+  links:[], photo:{wiki:'Euphorbia tirucalli', inat:'Euphorbia tirucalli', file:'Pencil Tree (Euphorbia tirucalli) 1.jpg'}, sources:['ncsu-tirucalli','aspca-pencil','aspca-cats','aspca-dogs']
+},
+{
+  id:'mother-of-thousands', name:'Mother of thousands', aka:['Kalanchoe daigremontiana','Bryophyllum daigremontianum','Devil’s backbone','Alligator plant','Maternity plant','Mexican hat plant'], sci:'Kalanchoe daigremontiana', family:'Crassulaceae (stonecrop family)',
+  group:'succulent', difficulty:'easy', habit:'upright', size:'Up to 3 ft tall and 1 to 2 ft wide', growth:null,
+  light:{min:2, best:3, direct:'some', note:'Bright, indirect light or partial shade. It tolerates some direct sun, but keep it out of hot midday sun.'},
+  water:{style:'dry', note:'Water sparingly and let the soil dry between waterings; water less while it rests. Overwatering causes root rot.'},
+  humidity:{best:null, ok:null, note:'Not stated in the source.'},
+  temp:{min:null, ideal:[65,75], note:'About 65 to 75°F. It is not frost tolerant.'},
+  soil:'gritty', feed:'Not stated in the source.',
+  propagation:['plantlets'], propNote:'Very easy: remove the plantlets from the leaf edges and plant them in well-drained mix, ideally in spring.',
+  native:'Southwest Madagascar',
+  pets:{cats:'toxic', dogs:'toxic', principle:'Bufadienolides', signs:'Drooling, loss of appetite, nausea, vomiting, diarrhea, irregular heartbeat, seizures', basis:'The ASPCA lists Kalanchoe as toxic to cats and dogs. NC State Extension says a pet eating it can be a life-threatening emergency.'},
+  people:{level:'medium', note:'Toxic if eaten, and the sap can cause skin rash. Keep it away from children and wear gloves when handling it.'},
+  pests:['mealybugs','aphids','spider-mites'], problems:['Root rot from overwatering','Powdery mildew and rust','Leaf scorch in long, intense afternoon sun'],
+  tips:['Wear gloves when handling it.','Pot up a few of the plantlets that drop from the leaf edges.','Use a cactus potting mix.'],
+  deeper:'Its name comes from the tiny plantlets that form along the leaf edges, grow roots and leaves, and drop off to grow where they land. It is monocarpic: a plant dies after it flowers, so keep a few plantlets going.',
+  varieties:{source:'ncsu-daigremontiana', prefix:'Mother of thousands', list:[
+    {name:'Pink Butterflies', v:true, note:'A variegated hybrid with Kalanchoe delagoensis. Its tiny pink plantlets lack chlorophyll and die.'}]},
+  links:[], photo:{wiki:'Kalanchoe daigremontiana', inat:'Kalanchoe daigremontiana', file:'Kalanchoe daigremontiana, Universiteit van Pretoria.jpg'}, sources:['ncsu-daigremontiana','aspca-kalanchoe','aspca-cats','aspca-dogs']
+},
+{
+  id:'friendship-plant', name:'Friendship plant', aka:['Pilea involucrata','Panamiga'], sci:'Pilea involucrata', family:'Urticaceae (nettle family)',
+  group:'terrarium', difficulty:'easy', habit:'creeping', size:'3 to 12 in tall and wide', growth:null,
+  light:{min:2, best:3, direct:null, note:'Bright, indirect light indoors.'},
+  water:{style:'partial', note:'Water moderately in the growing season and less from fall through late winter.'},
+  humidity:{best:'high', ok:null, note:'Needs a very humid spot.'},
+  temp:{min:null, ideal:null, note:'Keep it warm; no range is stated in the source.'},
+  soil:'rich', feed:'Not stated in the source.',
+  propagation:['stem-soil'], propNote:'Easy from stem cuttings.',
+  native:'Central America to Peru and the Windward Islands',
+  pets:{cats:'nontoxic', dogs:'nontoxic', basis:'ASPCA (as Friendship Plant and Panamiga, Pilea involucrata). NC State also tags it non-toxic for cats and dogs.'},
+  people:{level:null, note:'Not stated in the source.'},
+  pests:['mealybugs','spider-mites','aphids'], problems:['Leaf spot','Stem rot'],
+  tips:['Pinch the stem tips to keep it compact.','Use a peaty, soil-based potting mix.','A terrarium or a humid room suits it.'],
+  deeper:'A member of the nettle family. Its crinkled, velvety leaves are dark green with bronze tones and bright green edges above and dark red underneath. The tiny pinkish flowers rarely appear indoors.',
+  varieties:{source:'ncsu-involucrata', prefix:'Friendship plant', list:[
+    {name:'Liner', v:false, note:'Bronze-red to nearly black leaves with silver markings.'},
+    {name:'Moon Valley', v:true, file:'Pilea involucrata (Sims) Urban Moon Valley.jpg', note:'Variegated bronze, burgundy and green leaves.'},
+    {name:'Norfolk', v:false, note:'Reddish-pink new leaves that turn metallic silver with grayish-green veins.'},
+    {name:'Silver', v:false, note:'Silver leaves with bright green borders.'}]},
+  links:[], photo:{wiki:'Pilea involucrata', inat:'Pilea involucrata', file:'Pilea involucrata, Jardín Botánico, Múnich, Alemania, 2013-09-08, DD 01.JPG'}, sources:['ncsu-involucrata','aspca-friendship','aspca-cats','aspca-dogs']
+},
+{
+  id:'flame-violet', name:'Flame violet', aka:['Episcia cupreata','Episcia'], sci:'Episcia cupreata', family:'Gesneriaceae (gesneriad family)',
+  group:'collector', difficulty:'challenging', habit:'creeping', size:'8 to 12 in tall and 1 to 2 ft wide', growth:'slow',
+  light:{min:2, best:3, direct:'avoid', note:'Lots of bright, indirect light. The leaves scorch in full sun.'},
+  water:{style:'moist', note:'Water moderately in summer to keep the mix moist, and rarely in winter. Keep water off the leaves; too much water can cause dieback.'},
+  humidity:{best:'high', ok:null, note:'Needs high humidity. Leaf edges turn brown in dry air.'},
+  temp:{min:null, ideal:null, note:'Not stated in the source.'},
+  soil:'standard', feed:'Not stated in the source.',
+  propagation:['leaf','stem-soil'], propNote:'Leaf cuttings or stem cuttings.',
+  native:'Colombia, Venezuela and Brazil',
+  pets:{cats:'notlisted', dogs:'notlisted', basis:'Not on the ASPCA list as this species. The ASPCA lists its relatives Episcia reptans (also sold as flame violet) and Episcia dianthiflora as non-toxic. NC State gives no toxicity information.', treat:'unknown'},
+  people:{level:null, note:'Not stated in the source.'},
+  pests:['aphids','mealybugs'], problems:['Brown leaf edges in low humidity','Leaf scorch in full sun','Fungal leaf spots, stem blight and root rot','Dieback from too much water or poor air circulation'],
+  tips:['Keep water off the leaves.','Water rarely in winter.','Good in hanging baskets and terrariums.'],
+  deeper:'A gesneriad, in the same family as African violets. It spreads by creeping stems and bears single red to orange flowers. Its many cultivars differ in leaf pattern and flower color.',
+  varieties:{source:'ncsu-episcia', prefix:'Flame violet', list:[
+    {name:'Brazil', v:false, note:'Green leaves with silver shades and bright pink flowers.'},
+    {name:'Pink Panther', v:false, note:'Dark green leaves with light green veins and hot pink flowers.'},
+    {name:'Silver Dust', v:false, note:'Dark green leaves with silver patterns and red-orange flowers.'},
+    {name:'Suomi', v:true, note:'Glossy copper-brown leaves with green variegation along the veins and yellow flowers.'}]},
+  links:[], photo:{wiki:'Episcia cupreata', inat:'Episcia cupreata', file:'Lamiales - Episcia cupreata 2.jpg'}, sources:['ncsu-episcia','aspca-flameviolet','aspca-cats','aspca-dogs']
 }
 ];
 </script>
@@ -2813,7 +2937,7 @@ function renderHome(m) {
   m.innerHTML = `<div class="view">
   <section class="hg-hero">${SPRIG}<div class="hg-eyebrow">Houseplant Guide</div><h1>Grow plants that thrive where you live</h1>
   <p class="hg-lead">Sourced care for ${n} houseplants and ${VAR_COUNT()} named varieties, from easy pothos to Venus flytraps: light, water, soil, humidity, pet safety and propagation, with collector detail on every plant.</p>
-  <div class="hg-quick"><button class="btn btn-primary" onclick="nav('#/finder')">🔎 Find a plant for my spot</button><button class="btn" onclick="nav('#/plants')">🪴 Browse all plants</button><button class="btn" onclick="nav('#/checkup')">🩺 Check up on a plant</button><button class="btn" onclick="BR.pets=true;nav('#/plants')">🐾 Pet-safe plants (${safe})</button></div></section>
+  <div class="hg-quick"><button class="btn btn-primary" onclick="nav('#/finder')">🔎 Find a plant for my spot</button><button class="btn" onclick="nav('#/plants')">🪴 Browse all plants</button><button class="btn" onclick="nav('#/identify')">🔍 What plant is this?</button><button class="btn" onclick="nav('#/checkup')">🩺 Check up on a plant</button><button class="btn" onclick="BR.pets=true;nav('#/plants')">🐾 Pet-safe plants (${safe})</button></div></section>
   ${MY.plants.length ? (() => { const due = MY.plants.filter(x => (myDue(x) || -1) >= 0).length; return `<section class="hg-sec mp-bar"><div><b>📒 My plants:</b> ${MY.plants.length} plant${MY.plants.length === 1 ? '' : 's'}${due ? ` · <span class="chip chip-warn">${due} to check</span>` : ''}</div><button class="btn" onclick="nav('#/mine')">Open My plants</button></section>`; })() : ''}
   <h2>Browse by group</h2><div class="hg-groups">${Object.keys(HG.GROUPS).map(g => { const c = HG.plants.filter(p => p.group === g).length; return c ? `<button type="button" class="hg-group" onclick="BR.group='${g}';nav('#/plants')"><span class="hg-gart" aria-hidden="true">${HG_ART.group[g] ? `<svg viewBox="0 0 48 48">${HG_ART.group[g]}</svg>` : HG.GROUPS[g].icon}</span><div><b>${HG.GROUPS[g].label}</b><small>${c} plant${c > 1 ? 's' : ''}</small></div></button>` : ''; }).join('')}</div>
   <div class="hg-grid2" style="margin-top:22px">
@@ -3029,16 +3153,18 @@ function renderLearn(m, tab) {
   }[tab];
   const vk = HG.LEARN_VIDEO && HG.LEARN_VIDEO[tab];
   const art = HG_ART.learn[tab] ? `<div class="hg-vign" aria-hidden="true"><svg viewBox="0 0 120 92">${HG_ART.learn[tab]}</svg></div>` : '';
-  m.innerHTML = `<div class="view"><h1>Learn</h1><p class="hg-lead">The basics behind every care sheet.</p>${tabs}<div class="hg-learn-body">${art ? body.replace(/(<section[^>]*>)/, '$1' + art) : body}</div>${vk ? videoBox(vk, tab === 'humidity' ? '▶️ Video: building a terrarium' : '▶️ Video') : ''}</div>`;
+  m.innerHTML = `<div class="view"><h1>Learn</h1><p class="hg-lead">The basics behind every care sheet.</p>${tabs}<div class="hg-learn-body">${art ? body.replace(/(<section[^>]*>)/, '$1' + art) : body}</div>${vk ? [].concat(vk).map(k => videoBox(k, (HG.LEARN_VIDEO_LABEL || {})[k] || '▶️ Video')).join('') : ''}</div>`;
 }
 
 // ── Tools hub ──
 const TOOLS = [
   ['finder', '🔎', 'Plant finder', 'Plants ranked for your light, pets, watering habits, humidity and experience.', '#/finder'],
+  ['identify', '🔍', 'What plant is this?', 'Narrow the guide to a short list by kind, growth habit and what you notice, then compare photos.', '#/identify'],
   ['checkup', '🩺', 'Plant Checkup', 'Score a plant’s spot and routine, with early warnings, a saved history and downloadable reports.', '#/checkup'],
   ['wrong', '🍂', 'What’s wrong with my plant?', 'A step-by-step symptom checker for yellow leaves, brown tips, drooping and leaf drop.', '#/whatswrong'],
   ['pests', '🐛', 'Pest ID', 'Confirm and treat fungus gnats, spider mites, mealybugs, scale, thrips and aphids.', '#/pests'],
-  ['mine', '📒', 'My plants', 'Your collection, watering log, cutting tracker and printable care cards.', '#/mine']
+  ['mine', '📒', 'My plants', 'Your collection, watering log, cutting tracker and printable care cards.', '#/mine'],
+  ['quiz', '🏅', 'Quiz levels', 'Four levels from windowsill basics to a collector’s eye, with medals and titles.', '#/quiz']
 ];
 function renderTools(m) {
   m.innerHTML = `<div class="view"><h1>Tools</h1><p class="hg-lead">Interactive helpers built on the plant data.</p><div class="hg-tools">${TOOLS.map(t => t[4] ? `<button type="button" class="hg-tool" onclick="nav('${t[4]}')"><span class="i">${t[1]}</span><b>${t[2]}</b><small>${t[3]}</small></button>` : `<button type="button" class="hg-tool" disabled><span class="i">${t[1]}</span><b>${t[2]}</b><small>${t[3]}</small><span class="chip chip-warn" style="align-self:flex-start;margin-top:6px">Coming soon</span></button>`).join('')}</div></div>`;
@@ -3069,7 +3195,7 @@ function renderHelp(m) {
   <section class="hg-sec"><h2>Using the guide</h2><ul class="hg-list"><li><b>Plants:</b> search and filter by group, light, watering, pet safety and difficulty.</li><li><b>Plant pages:</b> range bars at the top, then care, pet safety, propagation, problems, tips, collector detail and sources.</li><li><b>Plant finder:</b> answer a few questions about a spot to see ranked matches with reasons.</li><li><b>Plant Checkup:</b> pick a plant, describe its spot and routine, and get scores, fixes and early warnings. Save checkups to see progress over time, or download a report and a data file.</li><li><b>What’s wrong?:</b> pick a symptom and answer a few questions to see likely causes and fixes.</li><li><b>Pest ID:</b> tick what you see to identify a pest, then follow the control steps from gentlest to strongest.</li><li><b>My plants:</b> keep your collection with a care log and soil-check reminders, track cuttings from start to established, print care cards, and back everything up to a file.</li><li><b>Learn:</b> light levels, watering styles, humidity, potting mixes, pet safety, seasons and a glossary.</li><li><b>Theme:</b> the ${'🖥️'} button switches between automatic, dark and light.</li></ul></section>
   <section class="hg-sec"><h2>Questions</h2>${FAQ.map(q => `<details class="hg-faq"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</section></div>
   <section class="hg-sec"><h2>Photo check</h2><p>Looks up a photo for every plant again and shows where each one came from, or why none was found.</p><button class="btn" onclick="photoCheck()">🔍 Check photos</button><div id="photo-check" style="margin-top:12px"></div></section>
-  <section class="hg-sec hg-xlinks"><h2>More from beneathtrees.org</h2><a href="https://beneathtrees.org/Microscopy_Guide/" target="_blank" rel="noopener"><b>Microscopic Life Field Guide &#8599;</b><br><span class="hg-note">Tiny animals, protists and algae in pond water, moss and soil</span></a><a href="https://beneathtrees.org/Microscope_DB/" target="_blank" rel="noopener"><b>MicroscopeDB &#8599;</b><br><span class="hg-note">Microscope makers, models and specifications</span></a><a href="https://beneathtrees.org/Living_Water/" target="_blank" rel="noopener"><b>Living Water &#8599;</b><br><span class="hg-note">Walstad-style planted aquariums</span></a><a href="https://beneathtrees.org/The_Shrimp_Shelf/" target="_blank" rel="noopener"><b>The Shrimp Shelf &#8599;</b><br><span class="hg-note">Keeping and breeding freshwater shrimp</span></a><a href="https://beneathtrees.org/Edible_Wild_Plants/" target="_blank" rel="noopener"><b>Edible Wild Plants &#8599;</b><br><span class="hg-note">Wild edibles with their dangerous look-alikes</span></a><a href="https://beneathtrees.org/" target="_blank" rel="noopener"><b>All guides at beneathtrees.org &#8599;</b></a></section></div>`;
+  <section class="hg-sec hg-xlinks"><h2>More from beneathtrees.org</h2><a href="https://beneathtrees.org/Microscopy_Guide/" target="_blank" rel="noopener"><b>Microscopic Life Field Guide &#8599;</b><br><span class="hg-note">Tiny animals, protists and algae in pond water, moss and soil</span></a><a href="https://beneathtrees.org/Microscope_DB/" target="_blank" rel="noopener"><b>MicroscopeDB &#8599;</b><br><span class="hg-note">Microscope makers, models and specifications</span></a><a href="https://beneathtrees.org/Freshwater_Handbook/" target="_blank" rel="noopener"><b>The Freshwater Handbook &#8599;</b><br><span class="hg-note">Freshwater aquariums from setup to troubleshooting</span></a><a href="https://beneathtrees.org/Living_Water/" target="_blank" rel="noopener"><b>Living Water &#8599;</b><br><span class="hg-note">Walstad-style planted aquariums</span></a><a href="https://beneathtrees.org/The_Shrimp_Shelf/" target="_blank" rel="noopener"><b>The Shrimp Shelf &#8599;</b><br><span class="hg-note">Keeping and breeding freshwater shrimp</span></a><a href="https://beneathtrees.org/Edible_Wild_Plants/" target="_blank" rel="noopener"><b>Edible Wild Plants &#8599;</b><br><span class="hg-note">Wild edibles with their dangerous look-alikes</span></a><a href="https://beneathtrees.org/" target="_blank" rel="noopener"><b>All guides at beneathtrees.org &#8599;</b></a></section></div>`;
 }
 
 // ── Router ──
@@ -3082,15 +3208,15 @@ function parseHash() {
   if (v === 'whatswrong') return { view: 'whatswrong', id: parts[1] || null };
   if (v === 'pests') return { view: 'pests', id: parts[1] || null };
   if (v === 'mine') return { view: 'mine', id: parts[1] || null };
-  return { view: ['home', 'plants', 'finder', 'tools', 'sources', 'help'].includes(v) ? v : 'home' };
+  return { view: ['home', 'plants', 'finder', 'identify', 'quiz', 'tools', 'sources', 'help'].includes(v) ? v : 'home' };
 }
 function artEmpty(root) { (root || document).querySelectorAll('.hg-empty:not([data-art])').forEach(el => { el.dataset.art = '1'; el.insertAdjacentHTML('afterbegin', `<svg class="hg-empty-art" viewBox="0 0 120 90" aria-hidden="true">${HG_ART.empty}</svg>`); }); }
 function route() {
   const r = parseHash(); Object.assign(S, { view: r.view, id: r.id || null, vid: r.vid || null, tab: r.tab || null });
   const m = document.getElementById('main'); document.title = 'Houseplant Guide';
-  ({ home: renderHome, plants: renderBrowse, plant: x => renderPlant(x, S.id, S.vid), finder: renderFinder, checkup: x => renderCheckup(x, S.id), whatswrong: x => renderWhatsWrong(x, S.id), pests: x => renderPests(x, S.id), mine: x => renderMine(x, S.id), learn: x => renderLearn(x, S.tab), tools: renderTools, sources: renderSources, help: renderHelp })[S.view](m);
+  ({ home: renderHome, plants: renderBrowse, plant: x => renderPlant(x, S.id, S.vid), finder: renderFinder, identify: x => renderIdentify(x), quiz: renderQuiz, checkup: x => renderCheckup(x, S.id), whatswrong: x => renderWhatsWrong(x, S.id), pests: x => renderPests(x, S.id), mine: x => renderMine(x, S.id), learn: x => renderLearn(x, S.tab), tools: renderTools, sources: renderSources, help: renderHelp })[S.view](m);
   fillPhotos(m);
-  const tabOf = { plant: 'plants', sources: 'more', help: 'more', tools: 'tools', checkup: 'tools', whatswrong: 'tools', pests: 'tools' }[S.view] || S.view;
+  const tabOf = { plant: 'plants', sources: 'more', help: 'more', tools: 'tools', identify: 'tools', quiz: 'tools', checkup: 'tools', whatswrong: 'tools', pests: 'tools' }[S.view] || S.view;
   document.querySelectorAll('.hg-tab').forEach(b => b.classList.toggle('on', b.dataset.v === tabOf || (S.view === 'plant' && b.dataset.v === 'plants')));
   document.querySelectorAll('#hg-bottom button').forEach(b => b.classList.toggle('on', b.dataset.v === (tabOf === 'tools' || tabOf === 'finder' ? 'more' : tabOf)));
   if (!S.keepScroll) window.scrollTo(0, 0);
@@ -3107,6 +3233,646 @@ function hgInit() {
   hgThemePaint(); route();
 }
 document.addEventListener('DOMContentLoaded', hgInit);
+</script>
+<script data-file="js/identify.js">
+// ── What plant is this? (v1.12): narrows the guide's plants by kind, growth habit and words in each plant's sourced text ──
+// Kind and habit come from the data (group, family, habit). The word search matches only the guide's own text, and each
+// result shows the phrase that matched, so the reader can see why. It narrows the list to compare against; it is not an identification.
+const ID_FERNS = ['Nephrolepidaceae', 'Polypodiaceae', 'Davalliaceae', 'Pteridaceae', 'Aspleniaceae'];
+const ID_KINDS = [
+  ['succulent', '🌵 Succulent or cactus'], ['fern', '🌿 Fern'], ['palm', '🌴 Palm or palm-like'], ['orchid', '🌸 Orchid'],
+  ['bromeliad', '🍍 Bromeliad or air plant'], ['carnivorous', '🪰 Carnivorous'], ['aquatic', '💧 Lives in water'], ['leafy', '🪴 Another leafy plant']];
+const ID_HABITS = [
+  ['trailing', 'Trails or hangs down'], ['climbing', 'Climbs like a vine'], ['upright', 'Upright stems'], ['tree', 'A trunk, like a small tree'],
+  ['rosette', 'Leaves in a rosette'], ['compact', 'Small and bushy'], ['creeping', 'Creeps along the mix'], ['spreading', 'Spreads in clumps'],
+  ['epiphyte', 'Grows on bark or a mount'], ['aquatic', 'Lives in water']];
+const ID_WORDS = ['velvet', 'fuzz', 'waxy', 'stripe', 'silver', 'purple', 'red underneath', 'heart', 'spine', 'trail', 'frond', 'pup'];  // stems, so 'trail' also finds 'trailing'
+const IDH = { kind: '', habit: '', q: '' };
+function idKinds(p) {
+  const fam = (p.family || '').split(' ')[0], k = [];
+  if (p.group === 'succulent') k.push('succulent');
+  if (ID_FERNS.includes(fam) || /\bfern\b/i.test(p.name)) k.push('fern');
+  if (fam === 'Arecaceae' || /\bpalm\b/i.test(p.name)) k.push('palm');
+  if (fam === 'Orchidaceae') k.push('orchid');
+  if (fam === 'Bromeliaceae') k.push('bromeliad');
+  if (p.group === 'carnivorous') k.push('carnivorous');
+  if (p.group === 'aquatic') k.push('aquatic');
+  if (!k.length) k.push('leafy');
+  return k;
+}
+function idText(p) {
+  return [p.name, (p.aka || []).join(', '), p.sci, p.family, p.size, p.deeper, (p.tips || []).join(' '), (p.problems || []).join('. '), p.propNote,
+    p.light && p.light.note, p.water && p.water.note, p.humidity && p.humidity.note, p.varieties ? p.varieties.list.map(v => v.name + ': ' + v.note).join(' ') : ''].filter(Boolean).join(' · ');
+}
+function idTerms() { return IDH.q.toLowerCase().split(/[,;]+|\s+and\s+/).map(t => t.trim()).filter(t => t.length > 1); }
+function idMatch(p) {
+  if (IDH.kind && !idKinds(p).includes(IDH.kind)) return false;
+  if (IDH.habit && p.habit !== IDH.habit) return false;
+  const tx = idText(p).toLowerCase();
+  return idTerms().every(t => tx.includes(t));
+}
+function idSnippet(p) {
+  const terms = idTerms(); if (!terms.length) return '';
+  const tx = idText(p), i = tx.toLowerCase().indexOf(terms[0]); if (i < 0) return '';
+  const a = Math.max(0, tx.lastIndexOf(' ', Math.max(0, i - 50)) + 1), b = tx.indexOf(' ', Math.min(tx.length, i + terms[0].length + 50));
+  const cut = tx.slice(a, b < 0 ? tx.length : b);
+  const j = cut.toLowerCase().indexOf(terms[0]);
+  return `<span class="hg-note hg-id-why">${a > 0 ? '…' : ''}${esc(cut.slice(0, j))}<mark>${esc(cut.slice(j, j + terms[0].length))}</mark>${esc(cut.slice(j + terms[0].length))}${b > 0 && b < tx.length ? '…' : ''}</span>`;
+}
+function idSet(k, v) { IDH[k] = IDH[k] === v ? '' : v; renderIdentify(document.getElementById('main')); fillPhotos(document.getElementById('main')); }
+function idWord(w) { const t = idTerms(); IDH.q = t.includes(w) ? t.filter(x => x !== w).join(', ') : t.concat(w).join(', '); renderIdentify(document.getElementById('main')); fillPhotos(document.getElementById('main')); }
+function renderIdentify(m, keep) {
+  const list = HG.plants.filter(idMatch).sort((a, b) => a.name.localeCompare(b.name)), terms = idTerms(), any = IDH.kind || IDH.habit || terms.length;
+  const chips = (k, opts) => `<div class="fchips">${opts.map(([v, l]) => `<button type="button" class="fchip${IDH[k] === v ? ' on' : ''}" aria-pressed="${IDH[k] === v}" onclick="idSet('${k}','${v}')">${l}</button>`).join('')}</div>`;
+  m.innerHTML = `<div class="view"><h1>What plant is this?</h1><p class="hg-lead">Answer what you can and skip the rest. This narrows the ${HG.plants.length} plants in the guide to a short list to compare photos against; it can’t identify a plant for certain. Check the photo and the pet safety on the plant page.</p>
+  <section class="hg-sec hg-idq">
+    <div class="hg-f"><span><b>1. What kind of plant does it look like?</b></span>${chips('kind', ID_KINDS)}</div>
+    <div class="hg-f"><span><b>2. How does it grow?</b></span>${chips('habit', ID_HABITS)}</div>
+    <label class="hg-f"><span><b>3. Anything you notice?</b></span><small class="hg-note">Words are matched against each plant’s description, tips and varieties. Separate several with commas, or tap a word below.</small>
+      <input class="hg-search" id="id-q" type="search" value="${esc(IDH.q)}" placeholder="For example: velvet, red underneath" oninput="IDH.q=this.value;renderIdentify(document.getElementById('main'),true)"></label>
+    <div class="fchips" aria-label="Common words">${ID_WORDS.map(w => `<button type="button" class="fchip${terms.includes(w) ? ' on' : ''}" aria-pressed="${terms.includes(w)}" onclick="idWord('${w}')">${w}</button>`).join('')}</div>
+    ${any ? `<div><button class="btn btn-s" type="button" onclick="Object.assign(IDH,{kind:'',habit:'',q:''});renderIdentify(document.getElementById('main'))">✖ Start over</button></div>` : ''}
+  </section>
+  <p class="hg-count" aria-live="polite">${any ? `${list.length} of ${HG.plants.length} plants could match` : `All ${HG.plants.length} plants. Answer a question to narrow the list.`}</p>
+  ${list.length ? `<div class="hg-cards">${list.map(p => card(p, idSnippet(p))).join('')}</div>` : `<div class="hg-empty">Nothing in the guide matches all of these answers. Try removing one. The guide covers ${HG.plants.length} common houseplants, so yours may not be here; <a href="https://www.inaturalist.org/" target="_blank" rel="noopener">iNaturalist</a> can suggest a name from a photo.</div>`}
+  ${list.length && any ? `<p class="hg-note">Not sure from the photos? Post a photo to <a href="https://www.inaturalist.org/" target="_blank" rel="noopener">iNaturalist</a> for name suggestions, then look the name up here.</p>` : ''}</div>`;
+  if (keep) { fillPhotos(m); const q = document.getElementById('id-q'); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }
+}
+</script>
+<style data-file="css/btkit.css">
+/* ══ BT KIT (V1.8): quiz levels, water test log, photo check ══ */
+.bt-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.bt-btn { margin:0.2rem 0.3rem 0.2rem 0; }
+.bt-btn-plain { background:none; border:1px solid var(--border); border-radius:8px; padding:0.4rem 0.7rem; font:inherit; font-size:0.8rem; color:var(--link); cursor:pointer; min-height:36px; }
+.bt-btn-plain:hover { background:var(--cerulean-pale); }
+.bt-qz, .bt-tl, .bt-pc { margin:1rem 0 1.5rem; color:var(--blue-deep); }
+.bt-qz-head { display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; background:var(--white); border:1px solid var(--border); border-radius:12px; padding:0.9rem 1rem; margin-bottom:0.8rem; }
+.bt-qz-kicker { font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--mid-text); }
+.bt-qz-prog { font-family:'Lora',serif; font-size:1.1rem; font-weight:600; }
+.bt-qz-medals { display:flex; gap:0.25rem; color:var(--mid-text); }
+.bt-qz-titlepick, .bt-qz-name { display:block; font-size:0.82rem; margin-top:0.35rem; color:var(--mid-text); }
+.bt-qz-titlepick select, .bt-qz-name input { font:inherit; padding:0.3rem 0.5rem; border:1px solid var(--border); border-radius:6px; background:var(--white); color:var(--blue-deep); margin-left:0.3rem; }
+.bt-qz-note { font-size:0.82rem; color:var(--mid-text); margin-top:0.3rem; }
+.bt-qz-levels { display:grid; gap:0.55rem; }
+.bt-qz-level { display:flex; align-items:center; gap:0.75rem; background:var(--white); border:1px solid var(--border); border-radius:12px; padding:0.7rem 0.9rem; flex-wrap:wrap; }
+.bt-qz-level.locked { opacity:0.72; }
+.bt-qz-level.passed { border-color:rgba(74,138,106,0.45); }
+.bt-qz-lnum { width:2rem; height:2rem; border-radius:50%; background:var(--cerulean-pale); display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0; }
+.bt-qz-lbody { flex:1; min-width:12rem; }
+.bt-qz-lname { font-weight:600; font-family:'Lora',serif; }
+.bt-qz-diff { font-family:'DM Sans',sans-serif; font-size:0.7rem; font-weight:600; padding:0.1rem 0.45rem; border-radius:20px; background:var(--cerulean-pale); color:var(--blue-deep); margin-left:0.3rem; vertical-align:middle; }
+.bt-qz-lmeta { font-size:0.8rem; color:var(--mid-text); margin-top:0.15rem; }
+.bt-qz-cert-box { background:var(--gold-pale); border:1px solid rgba(201,168,76,0.4); border-radius:12px; padding:0.9rem 1rem; margin-top:0.8rem; }
+.bt-qz-cert-box p { margin:0.3rem 0 0.5rem; font-size:0.88rem; }
+.bt-qz-foot { margin-top:0.8rem; }
+.bt-qz-top { display:flex; justify-content:space-between; gap:0.6rem; flex-wrap:wrap; font-size:0.8rem; color:var(--mid-text); margin-bottom:0.5rem; }
+.bt-qz-q { font-family:'Lora',serif; font-size:1.08rem; font-weight:600; margin:0.4rem 0 0.8rem; outline:none; }
+.bt-qz-opts { display:grid; gap:0.45rem; }
+.bt-qz-opt { text-align:left; font:inherit; font-size:0.9rem; padding:0.7rem 0.85rem; border-radius:10px; border:1px solid var(--border); background:var(--white); color:var(--blue-deep); cursor:pointer; min-height:44px; }
+.bt-qz-opt:hover:not([disabled]) { border-color:var(--cerulean); background:var(--cerulean-pale); }
+.bt-qz-opt.right { border-color:#2f7a52; background:rgba(74,138,106,0.14); }
+.bt-qz-opt.wrong { border-color:#b0413e; background:rgba(176,65,62,0.1); }
+.bt-qz-opt[disabled] { cursor:default; color:var(--blue-deep); }
+.bt-qz-why { margin-top:0.7rem; padding:0.7rem 0.85rem; border-radius:10px; font-size:0.88rem; background:var(--cerulean-pale); }
+.bt-qz-why a { color:var(--link); }
+.bt-qz-actions { margin-top:0.8rem; display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; }
+.bt-qz-result { text-align:center; background:var(--white); border:1px solid var(--border); border-radius:14px; padding:1.2rem; }
+.bt-qz-result .bt-qz-actions { justify-content:center; }
+.bt-qz-score { font-family:'Lora',serif; font-size:2rem; font-weight:700; }
+.bt-qz-missed { text-align:left; margin-top:1rem; }
+.bt-qz-miss { border-top:1px solid var(--border-soft); padding:0.55rem 0; font-size:0.86rem; }
+.bt-qz-mq { font-weight:600; }
+.bt-qz-cert { display:none; }
+.bt-cert { font-family:'Lora',serif; text-align:center; border:6px double #c9a84c; padding:2.5rem 2rem; color:#0a1828; background:#fff; }
+.bt-cert-app { font-family:'DM Sans',sans-serif; letter-spacing:0.12em; text-transform:uppercase; font-size:0.8rem; color:#2a5298; }
+.bt-cert-h { font-size:2rem; font-weight:700; margin:0.6rem 0 1rem; }
+.bt-cert-p { font-size:0.95rem; margin:0.4rem 0; }
+.bt-cert-name { font-size:1.8rem; font-style:italic; margin:0.5rem 0; }
+.bt-cert-title { font-size:1.3rem; font-weight:700; color:#8a6410; margin:0.4rem 0 1rem; }
+.bt-cert-medals { display:flex; justify-content:center; gap:1rem; margin:1rem 0; }
+.bt-cert-l { font-family:'DM Sans',sans-serif; font-size:0.7rem; }
+@media print {
+  body.bt-printing-cert > *:not(#bt-print-cert) { display:none !important; }
+  body.bt-printing-cert #bt-print-cert { display:block !important; }
+  body.bt-printing-cert { display:block !important; background:#fff !important; }
+}
+.bt-tl-pick { margin-bottom:0.6rem; }
+.bt-tl-form { background:var(--white); border:1px solid var(--border); border-radius:12px; padding:0.9rem 1rem; }
+.bt-tl-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(7.5rem, 1fr)); gap:0.55rem; margin-bottom:0.7rem; }
+.bt-tl-grid label { display:flex; flex-direction:column; font-size:0.76rem; font-weight:600; color:var(--mid-text); gap:0.2rem; }
+.bt-tl-grid input { font:inherit; font-size:0.9rem; padding:0.45rem 0.5rem; border:1px solid var(--border); border-radius:6px; background:var(--sand); color:var(--blue-deep); min-height:40px; }
+.bt-tl-wide { grid-column:1 / -1; }
+.bt-unit { font-weight:400; }
+.bt-tl-msg { font-size:0.82rem; color:var(--mid-text); }
+.bt-tl-warn { margin:0.9rem 0; display:grid; gap:0.4rem; }
+.bt-tl-w { padding:0.6rem 0.8rem; border-radius:10px; font-size:0.86rem; background:var(--gold-pale); border:1px solid rgba(201,168,76,0.4); }
+.bt-tl-w.info { background:var(--cerulean-pale); border-color:var(--border); }
+.bt-tl-w.ok { background:var(--moss-pale); border-color:rgba(74,138,106,0.3); }
+.bt-tl-charts { display:grid; grid-template-columns:repeat(auto-fill, minmax(15rem, 1fr)); gap:0.6rem; margin:0.8rem 0; }
+.bt-tl-chart { background:var(--white); border:1px solid var(--border); border-radius:10px; padding:0.5rem 0.6rem; margin:0; }
+.bt-tl-chart figcaption { font-size:0.8rem; font-weight:600; display:flex; justify-content:space-between; }
+.bt-tl-chart figcaption span { font-weight:400; color:var(--mid-text); }
+.bt-tl-chart svg { width:100%; height:auto; display:block; margin-top:0.3rem; }
+.bt-band { fill:rgba(74,138,106,0.16); }
+.bt-line { fill:none; stroke:var(--sapphire); stroke-width:2; }
+html[data-theme="dark"] .bt-line { stroke:#7ec0e8; }
+.bt-dot { fill:var(--sapphire); }
+html[data-theme="dark"] .bt-dot { fill:#7ec0e8; }
+.bt-tl-tablewrap { overflow-x:auto; margin:0.6rem 0; position:relative; max-width:100%; }
+.bt-tl-table td, .bt-tl-table th, .bt-pc-table td, .bt-pc-table th { white-space:nowrap; }
+.bt-bad { color:#b0413e; font-weight:700; }
+html[data-theme="dark"] .bt-bad { color:#f19a8e; }
+.bt-pc-bar { display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem; margin-bottom:0.6rem; }
+.bt-pc-msg { font-size:0.82rem; color:var(--mid-text); }
+.bt-pc-picks { font-size:0.86rem; background:var(--white); border:1px solid var(--border); border-radius:10px; padding:0.6rem 0.8rem; }
+.bt-pc-hint { font-size:0.78rem; color:var(--mid-text); margin-top:0.25rem; }
+.bt-pc-thumb { width:56px; height:42px; object-fit:cover; border-radius:6px; display:block; }
+.bt-pc-none, .bt-pc-sci { font-size:0.75rem; color:var(--mid-text); }
+.bt-pc-table td.bt-pc-src { white-space:normal; min-width:12rem; font-size:0.78rem; }
+.bt-pc-table td { vertical-align:middle; }
+.bt-pc-findrow td { white-space:normal !important; }
+.bt-pc-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(11rem, 1fr)); gap:0.6rem; }
+.bt-pc-cand { margin:0; background:var(--white); border:1px solid var(--border); border-radius:10px; padding:0.4rem; font-size:0.72rem; }
+.bt-pc-cand img { width:100%; height:8rem; object-fit:cover; border-radius:6px; display:block; margin-bottom:0.3rem; }
+.bt-pc-cand a { color:var(--link); }
+
+/* The shared kit's tokens, mapped to this guide's palette (both themes follow the guide's own variables) */
+.hg-kit, #bt-print-cert { --white:var(--card); --blue-deep:var(--ink); --border:var(--border); --border-soft:var(--border); --cerulean-pale:var(--sage-pale); --cerulean:var(--sage);
+  --link:var(--sage-dk); --mid-text:var(--ink3); --gold-pale:var(--warn-pale); --moss-pale:var(--ok-pale); --sand:var(--paper2); --sapphire:var(--sage); font-family:var(--f-body); }
+.hg-kit .bt-qz-lname, .hg-kit .bt-qz-prog, .hg-kit .bt-qz-q, .hg-kit .bt-qz-score { font-family:var(--f-head); }
+.hg-kit .bt-qz-diff { font-family:var(--f-body); }
+.hg-kit .bt-qz-opt.right { border-color:var(--ok); background:var(--ok-pale); }
+.hg-kit .bt-qz-opt.wrong { border-color:var(--rust); background:var(--rust-pale); }
+.hg-kit .bt-qz-why.no { background:var(--paper2); }
+</style>
+<script data-file="js/btkit.js">
+// ═════════════════════════════════════════════════════════════════
+// BT KIT (beneathtrees shared tools, Dec 2026): quiz with levels,
+// water test log with trends, Photo check with photo picks, helpers.
+// Ported from The Freshwater Handbook for the generation 1 guides.
+// ES5 and string concatenation only (house rule for these files).
+// Each app passes its own storage key and content; nothing here
+// touches the app's own code.
+// ═════════════════════════════════════════════════════════════════
+var BT = (function () {
+  'use strict';
+  function esc(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+  function load(key, def) { try { var v = JSON.parse(localStorage.getItem(key)); return v == null ? def : v; } catch (e) { return def; } }
+  function save(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function download(name, text, type) {
+    try {
+      var b = new Blob([text], { type: type || 'text/plain' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    } catch (e) { /* downloads blocked */ }
+  }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function csvCell(v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function el(id) { return document.getElementById(id); }
+  // App class names the kit borrows for buttons, tables and form rows (The Shrimp Shelf's by default).
+  var CLS = { btn: 'ss-link-btn', table: 'data-table', prose: 'prose', row: 'tool-row', label: 'tool-label', select: 'tool-select' };
+  function setClasses(o) { for (var k in o) CLS[k] = o[k]; }
+
+  // ── Medals and badges (drawn, no images) ──
+  var MEDAL = { gold: ['#d9a82b', '#8a6410', 'Gold'], silver: ['#b9c2cc', '#6b7680', 'Silver'], bronze: ['#c98a4f', '#7a4b20', 'Bronze'] };
+  function medalSVG(kind, size) {
+    var m = MEDAL[kind]; size = size || 34;
+    if (!m) return '<svg class="bt-medal" width="' + size + '" height="' + size + '" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 4"/></svg>';
+    return '<svg class="bt-medal" width="' + size + '" height="' + size + '" viewBox="0 0 40 40" role="img" aria-label="' + m[2] + ' medal">' +
+      '<path d="M12 2h6l3 9h-6zM28 2h-6l-3 9h6z" fill="' + m[1] + '"/>' +
+      '<circle cx="20" cy="24" r="13" fill="' + m[0] + '" stroke="' + m[1] + '" stroke-width="2"/>' +
+      '<path d="M20 16l2.4 5 5.4.6-4 3.7 1.1 5.3L20 28l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z" fill="#fff" fill-opacity=".85"/></svg>';
+  }
+
+  // ═══ QUIZ WITH LEVELS ═══
+  // cfg: { key, app, mount (element id), levels: [{ name, diff, title, qs: [{ q, a, w: [3], why, link }] }],
+  //        link: function (link) -> { href, label, onclick? }, bonusTitle, pass (8), size (10) }
+  function Quiz(cfg) {
+    this.cfg = cfg; cfg.pass = cfg.pass || 8; cfg.size = cfg.size || 10;
+    this.st = load(cfg.key, null) || { levels: {}, run: null, title: '', name: '' };
+    if (!this.st.levels) this.st.levels = {};
+    this.armReset = false;
+  }
+  Quiz.prototype.save = function () { save(this.cfg.key, this.st); };
+  Quiz.prototype.lv = function (i) { return this.st.levels[i] || { best: 0, medal: '', attempts: 0, passed: false }; };
+  Quiz.prototype.unlocked = function (i) { return i === 0 || this.lv(i - 1).passed; };
+  Quiz.prototype.allPassed = function () { for (var i = 0; i < this.cfg.levels.length; i++) if (!this.lv(i).passed) return false; return true; };
+  Quiz.prototype.allGold = function () { for (var i = 0; i < this.cfg.levels.length; i++) if (this.lv(i).medal !== 'gold') return false; return true; };
+  Quiz.prototype.titles = function () {
+    var t = [], self = this;
+    this.cfg.levels.forEach(function (L, i) { if (self.lv(i).passed) t.push(L.title); });
+    if (this.cfg.bonusTitle && this.allGold()) t.push(this.cfg.bonusTitle);
+    return t;
+  };
+  Quiz.prototype.root = function () { return el(this.cfg.mount); };
+  Quiz.prototype.render = function () {
+    var r = this.root(); if (!r) return;
+    if (this.st.run) { this.renderQ(); return; }
+    var self = this, c = this.cfg, html = '';
+    var done = c.levels.filter(function (L, i) { return self.lv(i).passed; }).length;
+    var titles = this.titles();
+    html += '<div class="bt-qz-head"><div><div class="bt-qz-kicker">Your progress</div><div class="bt-qz-prog">' + done + ' of ' + c.levels.length + ' levels passed</div>' +
+      (titles.length ? '<label class="bt-qz-titlepick">Title shown: <select data-bt="title">' + titles.map(function (t) { return '<option' + (t === (self.st.title || titles[titles.length - 1]) ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select></label>' : '<div class="bt-qz-note">Pass Level 1 to earn your first title.</div>') +
+      '</div><div class="bt-qz-medals">' + c.levels.map(function (L, i) { return medalSVG(self.lv(i).medal, 30); }).join('') + '</div></div>';
+    html += '<div class="bt-qz-levels">';
+    c.levels.forEach(function (L, i) {
+      var s = self.lv(i), open = self.unlocked(i);
+      html += '<div class="bt-qz-level' + (open ? '' : ' locked') + (s.passed ? ' passed' : '') + '">' +
+        '<div class="bt-qz-lnum">' + (open ? (i + 1) : '🔒') + '</div>' +
+        '<div class="bt-qz-lbody"><div class="bt-qz-lname">Level ' + (i + 1) + ': ' + esc(L.name) + ' <span class="bt-qz-diff">' + esc(L.diff) + '</span></div>' +
+        '<div class="bt-qz-lmeta">' + (s.attempts ? 'Best ' + s.best + ' of ' + c.size + (s.medal ? ', ' + MEDAL[s.medal][2] + ' medal' : '') + ' · ' + s.attempts + ' tr' + (s.attempts === 1 ? 'y' : 'ies') : (open ? L.qs.length + ' questions, ' + c.size + ' per round. Pass with ' + c.pass + '.' : 'Pass Level ' + i + ' to unlock')) +
+        (s.passed ? ' · Title: ' + esc(L.title) : '') + '</div></div>' +
+        medalSVG(s.medal, 30) +
+        (open ? '<button type="button" class="' + CLS.btn + ' bt-btn" data-bt="start" data-i="' + i + '">' + (s.attempts ? 'Play again' : 'Start') + '</button>' : '') +
+        '</div>';
+    });
+    html += '</div>';
+    if (this.allPassed()) {
+      html += '<div class="bt-qz-cert-box"><div class="bt-qz-lname">🎓 All levels passed</div><p>Print your certificate.</p>' +
+        '<label class="bt-qz-name">Name on the certificate <input type="text" data-bt="name" maxlength="60" value="' + esc(this.st.name || '') + '"></label>' +
+        '<button type="button" class="' + CLS.btn + ' bt-btn" data-bt="cert">🖨 Print certificate</button></div>';
+    }
+    html += '<div class="bt-qz-foot"><button type="button" class="bt-btn-plain" data-bt="reset">' + (this.armReset ? 'Tap again to erase all quiz progress' : 'Reset quiz progress') + '</button></div>' +
+      '';
+    r.innerHTML = html;
+    this.bind();
+  };
+  Quiz.prototype.bind = function () {
+    var self = this, r = this.root();
+    r.onclick = function (e) {
+      var b = e.target.closest ? e.target.closest('[data-bt]') : null; if (!b || b.tagName === 'SELECT' || b.tagName === 'INPUT') return;
+      var a = b.getAttribute('data-bt');
+      if (a === 'start') self.start(+b.getAttribute('data-i'));
+      else if (a === 'answer') self.answer(+b.getAttribute('data-k'));
+      else if (a === 'next') self.next();
+      else if (a === 'quit') { self.st.run = null; self.save(); self.render(); }
+      else if (a === 'levels') { self.st.run = null; self.save(); self.render(); }
+      else if (a === 'cert') self.cert();
+      else if (a === 'reset') {
+        if (!self.armReset) { self.armReset = true; self.render(); return; }
+        var nm = self.st.name; self.st = { levels: {}, run: null, title: '', name: nm }; self.armReset = false; self.save(); self.render();
+      }
+    };
+    r.onchange = function (e) {
+      var t = e.target; if (!t || !t.getAttribute) return;
+      if (t.getAttribute('data-bt') === 'title') { self.st.title = t.value; self.save(); }
+      if (t.getAttribute('data-bt') === 'name') { self.st.name = t.value; self.save(); }
+    };
+  };
+  Quiz.prototype.start = function (i) {
+    var L = this.cfg.levels[i]; if (!L || !this.unlocked(i)) return;
+    var order = shuffle(L.qs.map(function (q, k) { return k; })).slice(0, this.cfg.size);
+    this.st.run = { level: i, order: order, opts: order.map(function (k) { return shuffle([0, 1, 2, 3]); }), i: 0, score: 0, missed: [], answered: -1 };
+    this.save(); this.renderQ();
+  };
+  Quiz.prototype.cur = function () { var R = this.st.run; return this.cfg.levels[R.level].qs[R.order[R.i]]; };
+  Quiz.prototype.optText = function (q, k) { return k === 0 ? q.a : q.w[k - 1]; };
+  Quiz.prototype.renderQ = function () {
+    var R = this.st.run, r = this.root(); if (!R || !r) return;
+    if (R.i >= R.order.length) { this.finish(); return; }
+    var L = this.cfg.levels[R.level], q = this.cur(), self = this, ans = R.answered;
+    var html = '<div class="bt-qz-top"><span>Level ' + (R.level + 1) + ': ' + esc(L.name) + '</span><span>Question ' + (R.i + 1) + ' of ' + R.order.length + ' · Score ' + R.score + '</span></div>' +
+      '<div class="bt-qz-q" id="' + this.cfg.mount + '-q" tabindex="-1">' + esc(q.q) + '</div><div class="bt-qz-opts">';
+    R.opts[R.i].forEach(function (k) {
+      var cls = 'bt-qz-opt';
+      if (ans >= 0) { if (k === 0) cls += ' right'; else if (k === ans) cls += ' wrong'; }
+      html += '<button type="button" class="' + cls + '" data-bt="answer" data-k="' + k + '"' + (ans >= 0 ? ' disabled' : '') + '>' + esc(self.optText(q, k)) + (ans >= 0 && k === 0 ? ' ✓' : (ans >= 0 && k === ans ? ' ✗' : '')) + '</button>';
+    });
+    html += '</div>';
+    if (ans >= 0) {
+      var lk = q.link && this.cfg.link ? this.cfg.link(q.link) : null;
+      html += '<div class="bt-qz-why ' + (ans === 0 ? 'ok' : 'no') + '" role="status"><strong>' + (ans === 0 ? 'Right.' : 'Not quite.') + '</strong> ' + esc(q.why) +
+        (lk ? ' <a href="' + esc(lk.href) + '"' + (lk.onclick ? ' onclick="' + esc(lk.onclick) + '"' : '') + '>Read more: ' + esc(lk.label) + '</a>' : '') + '</div>' +
+        '<div class="bt-qz-actions"><button type="button" class="' + CLS.btn + ' bt-btn" data-bt="next" id="' + this.cfg.mount + '-next">' + (R.i + 1 < R.order.length ? 'Next question' : 'See my result') + '</button></div>';
+    } else {
+      html += '<div class="bt-qz-actions"><button type="button" class="bt-btn-plain" data-bt="quit">Leave this round</button></div>';
+    }
+    r.innerHTML = html; this.bind();
+    var f = el(this.cfg.mount + (ans >= 0 ? '-next' : '-q')); if (f && f.focus) try { f.focus({ preventScroll: ans < 0 }); } catch (e) { f.focus(); }
+  };
+  Quiz.prototype.answer = function (k) {
+    var R = this.st.run; if (!R || R.answered >= 0) return;
+    R.answered = k;
+    if (k === 0) R.score++; else R.missed.push(R.order[R.i]);
+    this.save(); this.renderQ();
+  };
+  Quiz.prototype.next = function () { var R = this.st.run; if (!R) return; R.i++; R.answered = -1; this.save(); this.renderQ(); };
+  Quiz.prototype.finish = function () {
+    var R = this.st.run, c = this.cfg, L = c.levels[R.level], s = this.lv(R.level);
+    var medal = R.score >= c.size ? 'gold' : R.score >= c.size - 1 ? 'silver' : R.score >= c.pass ? 'bronze' : '';
+    var rank = { '': 0, bronze: 1, silver: 2, gold: 3 };
+    var wasPassed = s.passed;
+    s.attempts = (s.attempts || 0) + 1; s.best = Math.max(s.best || 0, R.score);
+    if (rank[medal] > rank[s.medal || '']) s.medal = medal;
+    if (R.score >= c.pass) s.passed = true;
+    this.st.levels[R.level] = s;
+    if (s.passed && !wasPassed) this.st.title = L.title;
+    var missed = R.missed.map(function (k) { return L.qs[k]; });
+    this.st.run = null; this.save();
+    var next = R.level + 1 < c.levels.length && s.passed;
+    var html = '<div class="bt-qz-result"><div class="bt-qz-big">' + medalSVG(medal, 64) + '</div>' +
+      '<div class="bt-qz-score">' + R.score + ' of ' + R.order.length + '</div>' +
+      '<p>' + (R.score >= c.pass ? (medal === 'gold' ? 'Perfect round! ' : '') + 'Level passed' + (medal ? ' with a ' + MEDAL[medal][2].toLowerCase() + ' medal' : '') + '. Title earned: <strong>' + esc(L.title) + '</strong>.' + (next && !wasPassed ? ' Level ' + (R.level + 2) + ' is now open.' : '') : 'You need ' + c.pass + ' to pass. Read the explanations below and try again.') + '</p>' +
+      (this.allGold() && c.bonusTitle ? '<p>Gold on every level: you are a <strong>' + esc(c.bonusTitle) + '</strong>!</p>' : '') +
+      (missed.length ? '<div class="bt-qz-missed"><div class="bt-qz-lname">Review what you missed</div>' + missed.map(function (q) { return '<div class="bt-qz-miss"><div class="bt-qz-mq">' + esc(q.q) + '</div><div>Answer: <strong>' + esc(q.a) + '</strong>. ' + esc(q.why) + '</div></div>'; }).join('') + '</div>' : '') +
+      '<div class="bt-qz-actions"><button type="button" class="' + CLS.btn + ' bt-btn" data-bt="start" data-i="' + R.level + '">Play this level again</button>' +
+      (next ? '<button type="button" class="' + CLS.btn + ' bt-btn" data-bt="start" data-i="' + (R.level + 1) + '">Go to Level ' + (R.level + 2) + '</button>' : '') +
+      '<button type="button" class="bt-btn-plain" data-bt="levels">All levels</button></div></div>';
+    this.root().innerHTML = html; this.bind();
+  };
+  Quiz.prototype.cert = function () {
+    var c = this.cfg, self = this, box = el('bt-print-cert');
+    if (!box) { box = document.createElement('div'); box.id = 'bt-print-cert'; box.className = 'bt-qz-cert'; document.body.appendChild(box); }
+    var d = new Date();
+    box.innerHTML = '<div class="bt-cert"><div class="bt-cert-app">' + esc(c.app) + '</div><div class="bt-cert-h">Certificate of Achievement</div>' +
+      '<div class="bt-cert-p">This certifies that</div><div class="bt-cert-name">' + esc(this.st.name || 'A dedicated keeper') + '</div>' +
+      '<div class="bt-cert-p">passed every level of the ' + esc(c.app) + ' quiz and holds the title</div>' +
+      '<div class="bt-cert-title">' + esc(this.st.title || this.titles().slice(-1)[0] || '') + '</div>' +
+      '<div class="bt-cert-medals">' + c.levels.map(function (L, i) { return '<div>' + medalSVG(self.lv(i).medal, 44) + '<div class="bt-cert-l">' + esc(L.name) + '</div></div>'; }).join('') + '</div>' +
+      '<div class="bt-cert-p">' + d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) + ' · beneathtrees.org</div></div>';
+    document.body.classList.add('bt-printing-cert');
+    var off = function () { document.body.classList.remove('bt-printing-cert'); window.removeEventListener('afterprint', off); };
+    window.addEventListener('afterprint', off);
+    setTimeout(function () { try { window.print(); } catch (e) { /* print blocked */ } setTimeout(off, 1500); }, 60);
+  };
+
+  // ═══ WATER TEST LOG ═══
+  // cfg: { mount, tanks: function () -> [{ id, name, tests: [] }], save: function (), params: [{ k, label, unit, ok:[lo,hi], ideal:[lo,hi], step }],
+  //        analyze: function (tank, tests) -> [{ level: 'warn'|'info', text }], app, emptyHtml }
+  function TestLog(cfg) { this.cfg = cfg; this.active = null; }
+  TestLog.prototype.tank = function () {
+    var ts = this.cfg.tanks(), self = this, t = null;
+    ts.some(function (x) { if (x.id === self.active) { t = x; return true; } return false; });
+    if (!t) { t = ts[0] || null; this.active = t ? t.id : null; }
+    if (t && !t.tests) t.tests = [];
+    return t;
+  };
+  TestLog.prototype.render = function () {
+    var r = el(this.cfg.mount); if (!r) return;
+    var c = this.cfg, ts = c.tanks(), t = this.tank(), self = this;
+    if (!t) { r.innerHTML = c.emptyHtml; this.bind(); return; }
+    var tests = t.tests.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    var html = '<div class="' + CLS.row + ' bt-tl-pick"><label class="' + CLS.label + '" for="' + c.mount + '-tank">Tank</label><select class="' + CLS.select + '" id="' + c.mount + '-tank" data-bt="tank">' +
+      ts.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === t.id ? ' selected' : '') + '>' + esc(x.name || 'Tank') + '</option>'; }).join('') + '</select></div>';
+    html += '<form class="bt-tl-form" data-bt="form"><div class="bt-tl-grid"><label>Date <input type="date" name="date" value="' + today() + '" required></label>' +
+      c.params.map(function (p) { return '<label>' + esc(p.label) + (p.unit ? ' <span class="bt-unit">' + esc(p.unit) + '</span>' : '') + ' <input type="number" name="' + p.k + '" step="' + (p.step || 'any') + '" min="0" inputmode="decimal"></label>'; }).join('') +
+      '<label class="bt-tl-wide">Note <input type="text" name="note" maxlength="140" placeholder="Water change, new shrimp, dosed minerals..."></label></div>' +
+      '<button type="submit" class="' + CLS.btn + ' bt-btn">Save test</button> <span class="bt-tl-msg" role="status"></span></form>';
+    var warns = c.analyze(t, tests);
+    if (tests.length) {
+      html += '<div class="bt-tl-warn">' + (warns.length ? warns.map(function (w) { return '<div class="bt-tl-w ' + (w.level || 'warn') + '">' + (w.level === 'info' ? 'ℹ️ ' : '⚠️ ') + esc(w.text) + '</div>'; }).join('') : '<div class="bt-tl-w ok">✓ No warnings from your recent tests.</div>') + '</div>';
+      html += '<div class="bt-tl-charts">' + c.params.map(function (p) { return self.chart(p, tests); }).join('') + '</div>';
+      html += '<div class="bt-tl-tablewrap"><table class="' + CLS.table + ' bt-tl-table"><thead><tr><th>Date</th>' + c.params.map(function (p) { return '<th>' + esc(p.label) + '</th>'; }).join('') + '<th>Note</th><th><span class="bt-sr">Delete</span></th></tr></thead><tbody>' +
+        tests.slice().reverse().map(function (x) {
+          return '<tr><td>' + esc(x.date) + '</td>' + c.params.map(function (p) { var v = x[p.k]; var bad = v != null && v !== '' && p.ok && (v < p.ok[0] || v > p.ok[1]); return '<td' + (bad ? ' class="bt-bad"' : '') + '>' + (v == null || v === '' ? '–' : esc(v)) + '</td>'; }).join('') +
+            '<td>' + esc(x.note || '') + '</td><td><button type="button" class="bt-btn-plain" data-bt="del" data-id="' + esc(x.id) + '" aria-label="Delete the test from ' + esc(x.date) + '">✕</button></td></tr>';
+        }).join('') + '</tbody></table></div>' +
+        '<button type="button" class="bt-btn-plain" data-bt="csv">⬇ Download tests (CSV)</button>';
+    } else html += '<p class="' + CLS.prose + '">No tests logged for this tank yet. Your first saved test appears here, with charts once there are two or more.</p>';
+    r.innerHTML = html; this.bind();
+  };
+  TestLog.prototype.chart = function (p, tests) {
+    var pts = tests.filter(function (x) { return x[p.k] != null && x[p.k] !== ''; });
+    if (pts.length < 2) return '';
+    var W = 260, H = 86, pad = 6, vals = pts.map(function (x) { return +x[p.k]; });
+    var lo = Math.min.apply(null, vals.concat(p.ok ? [p.ok[0]] : [])), hi = Math.max.apply(null, vals.concat(p.ok ? [p.ok[1]] : []));
+    if (hi === lo) { hi += 1; lo -= 1; }
+    var span = hi - lo; lo -= span * 0.1; hi += span * 0.1;
+    var t0 = Date.parse(pts[0].date), t1 = Date.parse(pts[pts.length - 1].date); if (t1 === t0) t1 = t0 + 864e5;
+    function X(d) { return pad + (Date.parse(d) - t0) / (t1 - t0) * (W - 2 * pad); }
+    function Y(v) { return H - pad - (v - lo) / (hi - lo) * (H - 2 * pad); }
+    var band = p.ideal ? '<rect x="0" y="' + Y(p.ideal[1]).toFixed(1) + '" width="' + W + '" height="' + Math.max(1, Y(p.ideal[0]) - Y(p.ideal[1])).toFixed(1) + '" class="bt-band"/>' : '';
+    var line = pts.map(function (x, i) { return (i ? 'L' : 'M') + X(x.date).toFixed(1) + ' ' + Y(+x[p.k]).toFixed(1); }).join(' ');
+    var last = pts[pts.length - 1];
+    return '<figure class="bt-tl-chart"><figcaption>' + esc(p.label) + ' <span>latest ' + esc(last[p.k]) + (p.unit ? ' ' + esc(p.unit) : '') + '</span></figcaption>' +
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(p.label) + ' over ' + pts.length + ' tests, latest ' + esc(last[p.k]) + '">' + band +
+      '<path d="' + line + '" class="bt-line"/>' + pts.map(function (x) { return '<circle cx="' + X(x.date).toFixed(1) + '" cy="' + Y(+x[p.k]).toFixed(1) + '" r="2.6" class="bt-dot"/>'; }).join('') + '</svg></figure>';
+  };
+  TestLog.prototype.bind = function () {
+    var self = this, r = el(this.cfg.mount); if (!r) return;
+    r.onchange = function (e) { if (e.target.getAttribute && e.target.getAttribute('data-bt') === 'tank') { self.active = e.target.value; self.render(); } };
+    r.onsubmit = function (e) {
+      e.preventDefault(); var t = self.tank(); if (!t) return;
+      var f = e.target, rec = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), date: f.date.value || today(), note: f.note.value.trim() }, any = false;
+      self.cfg.params.forEach(function (p) { var v = f[p.k].value; if (v !== '') { rec[p.k] = Math.round(parseFloat(v) * 100) / 100; any = true; } });
+      if (!any) { var m = r.querySelector('.bt-tl-msg'); if (m) m.textContent = 'Enter at least one reading.'; return; }
+      t.tests.push(rec); self.cfg.save(); self.render();
+      var m2 = r.querySelector('.bt-tl-msg'); if (m2) m2.textContent = 'Saved.';
+    };
+    r.onclick = function (e) {
+      var b = e.target.closest ? e.target.closest('[data-bt]') : null; if (!b) return;
+      var a = b.getAttribute('data-bt'), t = self.tank(); if (!t) return;
+      if (a === 'del') { t.tests = t.tests.filter(function (x) { return x.id !== b.getAttribute('data-id'); }); self.cfg.save(); self.render(); }
+      if (a === 'csv') {
+        var cols = ['date'].concat(self.cfg.params.map(function (p) { return p.k; })).concat(['note']);
+        var rows = [cols.join(',')].concat(t.tests.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; }).map(function (x) { return cols.map(function (k) { return csvCell(x[k]); }).join(','); }));
+        download((self.cfg.app || 'tests') + '-' + (t.name || 'tank').replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '-tests-' + today() + '.csv', rows.join('\n'), 'text/csv');
+      }
+    };
+  };
+  // Least-squares slope per day over tests that have this value, within the last `days`.
+  function slope(tests, k, days) {
+    var end = tests.length ? Date.parse(tests[tests.length - 1].date) : 0;
+    var pts = tests.filter(function (x) { return x[k] != null && x[k] !== '' && end - Date.parse(x.date) <= days * 864e5; });
+    if (pts.length < 3) return null;
+    var xs = pts.map(function (x) { return Date.parse(x.date) / 864e5; }), ys = pts.map(function (x) { return +x[k]; });
+    var n = xs.length, mx = xs.reduce(function (a, b) { return a + b; }, 0) / n, my = ys.reduce(function (a, b) { return a + b; }, 0) / n, num = 0, den = 0;
+    for (var i = 0; i < n; i++) { num += (xs[i] - mx) * (ys[i] - my); den += (xs[i] - mx) * (xs[i] - mx); }
+    return den ? num / den : null;
+  }
+  function lastOf(tests, k) { for (var i = tests.length - 1; i >= 0; i--) if (tests[i][k] != null && tests[i][k] !== '') return tests[i]; return null; }
+
+  // ═══ PHOTO CHECK AND PHOTO PICKS ═══
+  // cfg: { mount, app, picksKey, items: function () -> [{ id, name, sci, kind }],
+  //        lookup: function (item) -> Promise({ status: 'ok'|'missing', source, page, image, credit, note }),
+  //        onPick: function (id, pick|null) }
+  var LIC_OK = /^(cc[ -]?by|cc[ -]?by[ -]?sa|cc0|public domain|pd)/i;
+  function stripHtml(s) { var d = document.createElement('div'); d.innerHTML = s || ''; return (d.textContent || '').replace(/\s+/g, ' ').trim(); }
+  function PhotoCheck(cfg) { this.cfg = cfg; this.rows = []; this.running = false; this.found = {}; }
+  PhotoCheck.prototype.picks = function () { return load(this.cfg.picksKey, {}); };
+  PhotoCheck.prototype.render = function () {
+    var r = el(this.cfg.mount); if (!r) return;
+    var c = this.cfg, picks = this.picks(), np = Object.keys(picks).length, self = this, items = c.items();
+    var html = '<div class="bt-pc-bar"><button type="button" class="' + CLS.btn + ' bt-btn" data-bt="run"' + (this.running ? ' disabled' : '') + '>' + (this.running ? 'Checking…' : '🔎 Run Photo check (' + items.length + ' photos)') + '</button>' +
+      (this.rows.length ? ' <button type="button" class="bt-btn-plain" data-bt="csv">⬇ Download CSV</button>' : '') +
+      ' <span class="bt-pc-msg" role="status">' + (this.msg || '') + '</span></div>';
+    html += '<div class="bt-pc-picks">Your photo picks in this browser: <strong>' + np + '</strong>' +
+      (np ? ' <button type="button" class="bt-btn-plain" data-bt="export">⬇ Export picks (JSON)</button> <button type="button" class="bt-btn-plain" data-bt="clear">Clear picks</button>' : '') +
+      '<div class="bt-pc-hint">Send the exported file in a chat to have your picks built into the guide for every visitor.</div></div>';
+    var list = this.rows.length ? this.rows : items.map(function (it) { return { item: it, status: picks[it.id] ? 'pick' : '', source: picks[it.id] ? 'Your pick' : '' }; });
+    html += '<div class="bt-tl-tablewrap"><table class="' + CLS.table + ' bt-pc-table"><thead><tr><th>Photo</th><th>Name</th><th>Status</th><th>Source</th><th><span class="bt-sr">Find</span></th></tr></thead><tbody>' +
+      list.map(function (row) {
+        var it = row.item, pk = picks[it.id];
+        var img = pk ? pk.src : row.image;
+        return '<tr data-id="' + esc(it.id) + '"><td>' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" class="bt-pc-thumb">' : '<span class="bt-pc-none">none</span>') + '</td>' +
+          '<td><strong>' + esc(it.name) + '</strong><div class="bt-pc-sci">' + esc(it.sci || '') + '</div></td>' +
+          '<td>' + (pk ? '⭐ Your pick' : row.status === 'ok' ? '✓ ok' : row.status === 'missing' ? '✖ missing' : row.status === 'error' ? 'could not check' : '–') + '</td>' +
+          '<td class="bt-pc-src">' + esc(pk ? pk.credit : (row.source || '')) + (row.note ? '<div class="bt-pc-sci">' + esc(row.note) + '</div>' : '') + '</td>' +
+          '<td><button type="button" class="bt-btn-plain" data-bt="find" data-id="' + esc(it.id) + '">Find photos</button></td></tr>' +
+          (self.findOpen === it.id ? '<tr class="bt-pc-findrow"><td colspan="5"><div class="bt-pc-find" id="' + c.mount + '-find">' + (self.findHtml || 'Searching…') + '</div></td></tr>' : '');
+      }).join('') + '</tbody></table></div>';
+    r.innerHTML = html; this.bind();
+  };
+  PhotoCheck.prototype.bind = function () {
+    var self = this, r = el(this.cfg.mount);
+    r.onclick = function (e) {
+      var b = e.target.closest ? e.target.closest('[data-bt]') : null; if (!b) return;
+      var a = b.getAttribute('data-bt');
+      if (a === 'run') self.run();
+      else if (a === 'csv') self.csv();
+      else if (a === 'export') download(self.cfg.app + '-photo-picks-' + today() + '.json', JSON.stringify({ app: self.cfg.app, kind: 'photo-picks', version: self.cfg.version || '', date: today(), picks: self.picks() }, null, 2), 'application/json');
+      else if (a === 'clear') { var p = self.picks(); save(self.cfg.picksKey, {}); Object.keys(p).forEach(function (id) { self.cfg.onPick(id, null); }); self.render(); }
+      else if (a === 'find') { var id = b.getAttribute('data-id'); if (self.findOpen === id) { self.findOpen = null; self.render(); } else self.find(id); }
+      else if (a === 'use') {
+        var it = self.found[b.getAttribute('data-k')]; if (!it) return;
+        var picks = self.picks(); picks[self.findOpen] = it; save(self.cfg.picksKey, picks); self.cfg.onPick(self.findOpen, it);
+        self.findOpen = null; self.msg = 'Pick saved for this browser. Reload the page if the card does not update.'; self.render();
+      }
+      else if (a === 'unpick') { var p2 = self.picks(); delete p2[self.findOpen]; save(self.cfg.picksKey, p2); self.cfg.onPick(self.findOpen, null); self.findOpen = null; self.render(); }
+    };
+  };
+  PhotoCheck.prototype.run = function () {
+    var self = this, items = this.cfg.items(), i = 0, out = [];
+    this.running = true; this.rows = []; this.msg = '0 of ' + items.length; this.render();
+    function nextOne() {
+      if (i >= items.length) { self.running = false; self.rows = out; var ok = out.filter(function (x) { return x.status === 'ok'; }).length; self.msg = 'Done: ' + ok + ' of ' + out.length + ' have a photo.'; self.render(); return; }
+      var it = items[i++];
+      Promise.resolve().then(function () { return self.cfg.lookup(it); }).then(function (res) { res = res || { status: 'missing' }; res.item = it; out.push(res); }, function () { out.push({ item: it, status: 'error' }); })
+        .then(function () { self.msg = i + ' of ' + items.length; var m = el(self.cfg.mount) && el(self.cfg.mount).querySelector('.bt-pc-msg'); if (m) m.textContent = self.msg; setTimeout(nextOne, 120); });
+    }
+    nextOne();
+  };
+  PhotoCheck.prototype.csv = function () {
+    var picks = this.picks(), cols = ['id', 'name', 'sci', 'kind', 'status', 'source', 'page', 'image', 'credit', 'note'];
+    var rows = [cols.join(',')].concat(this.rows.map(function (r) {
+      var pk = picks[r.item.id];
+      var v = { id: r.item.id, name: r.item.name, sci: r.item.sci, kind: r.item.kind, status: pk ? 'pick' : r.status, source: pk ? 'Your pick' : r.source, page: pk ? pk.page : r.page, image: pk ? pk.src : r.image, credit: pk ? pk.credit : r.credit, note: r.note || '' };
+      return cols.map(function (k) { return csvCell(v[k]); }).join(',');
+    }));
+    download(this.cfg.app + '-photo-check-' + today() + '.csv', rows.join('\n'), 'text/csv');
+  };
+  PhotoCheck.prototype.find = function (id) {
+    var self = this, it = null;
+    this.cfg.items().some(function (x) { if (x.id === id) { it = x; return true; } return false; });
+    if (!it) return;
+    this.findOpen = id; this.findHtml = 'Searching Wikimedia Commons and Openverse for freely licensed photos…'; this.found = {}; this.render();
+    var q = it.sci || it.name;
+    var commons = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=' + encodeURIComponent(q + ' filetype:bitmap') + '&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=480';
+    var ov = 'https://api.openverse.org/v1/images/?page_size=12&license=by,by-sa,cc0,pdm&q=' + encodeURIComponent(q);
+    function get(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
+    var res = [];
+    Promise.all([
+      get(commons).then(function (j) {
+        var pages = j && j.query && j.query.pages ? Object.keys(j.query.pages).map(function (k) { return j.query.pages[k]; }) : [];
+        pages.forEach(function (p) {
+          var ii = p.imageinfo && p.imageinfo[0]; if (!ii) return; var md = ii.extmetadata || {};
+          var lic = md.LicenseShortName ? md.LicenseShortName.value : ''; if (!LIC_OK.test(lic)) return;
+          var who = stripHtml(md.Artist ? md.Artist.value : '') || 'Unknown author';
+          res.push({ src: ii.thumburl || ii.url, page: ii.descriptionurl, credit: who + ', ' + lic + ', via Wikimedia Commons', title: p.title.replace(/^File:/, ''), from: 'Wikimedia Commons' });
+        });
+      }).catch(function () { /* Commons unreachable */ }),
+      get(ov).then(function (j) {
+        (j && j.results || []).forEach(function (x) {
+          var lic = (x.license === 'cc0' ? 'CC0' : x.license === 'pdm' ? 'Public domain' : 'CC ' + String(x.license || '').toUpperCase() + (x.license_version ? ' ' + x.license_version : ''));
+          res.push({ src: x.thumbnail || x.url, page: x.foreign_landing_url || x.url, credit: (x.creator || 'Unknown author') + ', ' + lic + ', via ' + (x.source || x.provider || 'Openverse'), title: x.title || '', from: 'Openverse: ' + (x.source || x.provider || '') });
+        });
+      }).catch(function () { /* Openverse unreachable */ })
+    ]).then(function () {
+      self.found = {};
+      res.forEach(function (x, k) { self.found[k] = x; });
+      var pk = self.picks()[id];
+      self.findHtml = (res.length ? '<div class="bt-pc-grid">' + res.map(function (x, k) {
+        return '<figure class="bt-pc-cand"><img src="' + esc(x.src) + '" alt="' + esc(x.title) + '" loading="lazy"><figcaption>' + esc(x.credit) + ' · <a href="' + esc(x.page) + '" target="_blank" rel="noopener">source ↗</a></figcaption>' +
+          '<button type="button" class="' + CLS.btn + ' bt-btn" data-bt="use" data-k="' + k + '">Use this photo</button></figure>';
+      }).join('') + '</div>' : '<p>No freely licensed photos found (or the photo services could not be reached).</p>') +
+        (pk ? '<button type="button" class="bt-btn-plain" data-bt="unpick">Remove my pick for this one</button>' : '');
+      self.render();
+    });
+  };
+
+  return { setClasses: setClasses, esc: esc, load: load, save: save, today: today, download: download, shuffle: shuffle, medalSVG: medalSVG,
+    Quiz: Quiz, TestLog: TestLog, PhotoCheck: PhotoCheck, slope: slope, lastOf: lastOf };
+})();
+</script>
+<script data-file="js/quiz.js">
+// Quiz levels (v1.12): 4 levels built on the shared BT kit (js/btkit.js). Every answer comes from this guide's own sourced pages.
+const HG_QUIZ_KEY = 'hg.quizlevels.v1';
+const HG_LEVELS = [
+  { name: 'Windowsill Basics', diff: 'Beginner', title: 'Windowsill Starter', qs: [
+    { q: 'How much light counts as low light for houseplants?', a: '50 to 250 foot-candles', w: ['Over 1,000 foot-candles', '5 to 10 foot-candles', 'Exactly 500 foot-candles'], why: 'Even low-light plants struggle more than about 10 ft from an average window.', link: 'learn:light' },
+    { q: 'Which window usually gives high (bright) light?', a: 'A south or southwest window', w: ['A north window', 'A window behind a curtain all day', 'Any window 10 ft away'], why: 'In late spring to early fall, unshaded south light can sunburn plants that want less.', link: 'learn:light' },
+    { q: 'What is the most common mistake with a snake plant?', a: 'Watering too often', w: ['Too little fertilizer', 'Repotting too rarely', 'Too much humidity'], why: 'In winter it needs water only every one to two months.', link: 'snake-plant' },
+    { q: 'Your spider plant’s leaf tips are browning. What does the guide suggest?', a: 'Use rain, distilled or filtered water', w: ['Move it into a dark closet', 'Cut off all the runners', 'Feed it every week'], why: 'Spider plants grow best in moist soil and tolerate drought.', link: 'spider-plant' },
+    { q: 'Is a peace lily a true lily?', a: 'No, it is not a true lily', w: ['Yes, it is in the genus Lilium', 'Yes, it is an Easter lily', 'It is a kind of orchid'], why: 'True lilies are far more dangerous to cats; peace lilies irritate the mouth but are still toxic.', link: 'peace-lily' },
+    { q: 'Which plants want the “Let it dry out” watering style?', a: 'Succulents, snake plants and ZZ plants', w: ['Ferns and calatheas', 'Venus flytraps and sundews', 'Marimo moss balls'], why: 'Water deeply, then wait until the soil is dry all the way down.', link: 'learn:water' },
+    { q: 'What does a moth orchid grow in?', a: 'Orchid bark', w: ['Ordinary garden soil', 'Pure sand', 'A jar of water'], why: 'It is an epiphyte: in the wild its roots cling to tree bark, so soggy medium kills it faster than dryness.', link: 'moth-orchid' },
+    { q: 'How does an air plant take in water and nutrients?', a: 'Through fuzzy scales on its leaves (trichomes)', w: ['Through roots in soil', 'Through its flowers', 'Only from the air at night'], why: 'Its roots only anchor it.', link: 'air-plant' },
+    { q: 'When do a monstera’s holes and splits appear?', a: 'As the plant matures and gets more light', w: ['Only after pruning', 'Only when pests attack it', 'In the first week after buying it'], why: 'Young plants have solid, heart-shaped leaves.', link: 'monstera' },
+    { q: 'What usually makes a fiddle-leaf fig drop leaves?', a: 'A change: new light, a new room or a different watering rhythm', w: ['Being too warm', 'Too much humidity', 'Being wiped with a damp cloth'], why: 'Pick a bright spot and leave it there.', link: 'fiddle-leaf-fig' },
+    { q: 'Why does nerve plant suit a terrarium?', a: 'A closed jar keeps the humidity it likes', w: ['It needs no light at all', 'It must never be watered', 'It grows only in sand'], why: 'The jar also stops its dramatic wilting.', link: 'nerve-plant' },
+    { q: 'The cast iron plant is named for...', a: 'How much neglect it tolerates', w: ['Its heavy leaves', 'Its iron-rich soil', 'Its metallic flowers'], why: 'It is also a hardy garden plant in much of the southern United States.', link: 'cast-iron-plant' }
+  ] },
+  { name: 'Pets and Safety', diff: 'Intermediate', title: 'Pet-Safe Keeper', qs: [
+    { q: 'For cats, which part of an Easter lily is dangerous?', a: 'Every part, including the pollen and vase water', w: ['Only the bulb', 'Only the flowers', 'None of it'], why: 'Small amounts can injure a cat’s kidneys.', link: 'easter-lily' },
+    { q: 'What can a sago palm cause in pets?', a: 'Liver failure; the seeds are the most toxic part', w: ['Only a mild rash', 'Sneezing', 'Nothing; it is non-toxic'], why: 'It is one of the most dangerous common houseplants for pets.', link: 'sago-palm' },
+    { q: 'Is the spider plant on the ASPCA non-toxic list?', a: 'Yes, though chewing any plant can upset a cat’s stomach', w: ['No, it is highly toxic', 'Only for dogs', 'The ASPCA has never reviewed it'], why: 'Cats often chew spider plants.', link: 'spider-plant' },
+    { q: 'Where does the name “dumb cane” come from?', a: 'Chewing a leaf can swell the mouth and throat', w: ['It never grows', 'It cannot be propagated', 'It has no leaves'], why: 'Wear gloves when cutting or repotting it.', link: 'dumb-cane' },
+    { q: 'Which part of an amaryllis is the most poisonous?', a: 'The bulb', w: ['The pollen only', 'The flower stalk only', 'None of it'], why: 'It contains lycorine and other alkaloids.', link: 'amaryllis' },
+    { q: 'Which part of a florist’s cyclamen is the most poisonous?', a: 'The tuber', w: ['The petals', 'The leaf stalks', 'None of it'], why: 'Its toxins are triterpenoid saponins.', link: 'cyclamen' },
+    { q: 'Who should wear gloves when handling a poinsettia?', a: 'People with a latex allergy', w: ['Nobody ever', 'Only children', 'Only people with dogs'], why: 'Its milky sap contains irritating diterpene esters.', link: 'poinsettia' },
+    { q: 'What can pencil cactus sap do to eyes?', a: 'Cause temporary or permanent damage', w: ['Nothing at all', 'Improve eyesight', 'Only make them water briefly'], why: 'Wear gloves, and get medical help after eye contact.', link: 'pencil-cactus' },
+    { q: 'Flaming Katy and mother of thousands contain which toxins?', a: 'Bufadienolides', w: ['Calcium oxalate crystals', 'Saponins', 'Lycorine'], why: 'NC State says a pet eating mother of thousands can be a life-threatening emergency.', link: 'kalanchoe' },
+    { q: 'How does the ASPCA list the fig genus?', a: 'The whole genus (Ficus sp.) as toxic, under Weeping Fig', w: ['Every fig as non-toxic', 'Only edible figs as toxic', 'It does not list figs'], why: 'That covers rubber plant, fiddle-leaf fig and creeping fig, which have no separate entries.', link: 'weeping-fig' },
+    { q: 'What number reaches the ASPCA Animal Poison Control Center?', a: '(888) 426-4435', w: ['(800) 222-1222', '911 only', '(555) 010-0100'], why: '1-800-222-1222 is Poison Help for people.', link: 'learn:pets' },
+    { q: 'Which of these is on the ASPCA non-toxic list?', a: 'Friendship plant (Pilea involucrata)', w: ['Sago palm', 'Pencil cactus', 'Dumb cane'], why: 'NC State also tags it non-toxic for cats and dogs.', link: 'friendship-plant' }
+  ] },
+  { name: 'Blooms and Seasons', diff: 'Advanced', title: 'Bloom Coaxer', qs: [
+    { q: 'What does a Christmas cactus need to set buds?', a: 'At least 13 hours of unbroken darkness and 55 to 65°F nights in fall', w: ['Constant light around the clock', 'A hot, sunny window all winter', 'Daily misting'], why: 'Even a lamp at night can stop it flowering.', link: 'christmas-cactus' },
+    { q: 'How do you tell a Thanksgiving cactus from a Christmas cactus?', a: 'Pointed, claw-like teeth on its stem segments', w: ['Round, scalloped segment edges', 'Blue flowers', 'It has true leaves'], why: 'Most plants sold as Christmas cactus are Thanksgiving cactus.', link: 'thanksgiving-cactus' },
+    { q: 'How do you get a Flaming Katy to bloom again?', a: '14 hours of total darkness each night for at least 6 weeks', w: ['Feed it daily', 'Keep a lamp on it at night', 'Water it twice a day'], why: 'It is a short-day plant.', link: 'kalanchoe' },
+    { q: 'What are the red “petals” of a poinsettia?', a: 'Colored leaves called bracts', w: ['True petals', 'Seed pods', 'Dyed paper'], why: 'Long, uninterrupted nights from late September color them again.', link: 'poinsettia' },
+    { q: 'After an amaryllis blooms, what rest does the bulb need?', a: '8 to 10 weeks in a cool, semi-dark spot at 50 to 55°F with little water', w: ['A week in the freezer', 'Full sun and daily water', 'No rest at all'], why: 'Then move it somewhere warm and bright and water again.', link: 'amaryllis' },
+    { q: 'Your cyclamen’s leaves yellow and drop in summer. What is happening?', a: 'It is going dormant, which is normal', w: ['It needs more fertilizer', 'It needs more water', 'It has spider mites for certain'], why: 'Water sparingly until new leaves appear.', link: 'cyclamen' },
+    { q: 'After a moth orchid’s flowers fade, where do you cut the spike?', a: 'Just above the first node below the old flowers', w: ['At the base of the leaves', 'Never; pull it out', 'Halfway up the flowers'], why: 'It often branches and blooms again.', link: 'moth-orchid' },
+    { q: 'Why should you never cut off a hoya’s short flower spurs?', a: 'They bloom again for years', w: ['They hold the roots', 'They are poisonous', 'They carry the seeds'], why: 'The plant gets more floriferous with age.', link: 'hoya-carnosa' },
+    { q: 'What encourages a clivia to bloom?', a: 'A cool rest of one to two months beforehand', w: ['Repotting every spring', 'Constant warmth', 'Daily feeding'], why: 'It likes to be rootbound and can stay in one pot for up to five years.', link: 'clivia' },
+    { q: 'Boston fern sheds leaflets in heated winter air. What do many growers do?', a: 'Move it to a bright bathroom or a cool, bright room', w: ['Put it next to a heater', 'Stop watering it', 'Cut it to the ground'], why: 'Keep the soil moist and never let it dry out.', link: 'boston-fern' },
+    { q: 'When does the guide say to repot a peace lily if needed?', a: 'February or March', w: ['Every month', 'Only in August', 'Never'], why: 'Keep it a little pot-bound.', link: 'peace-lily' },
+    { q: 'An Alocasia drops its leaves in winter. What might be happening?', a: 'It is resting and can regrow from the corm in spring', w: ['It is always dead', 'It needs more water', 'It wants direct sun'], why: 'Keep it barely moist and warm until new growth appears.', link: 'alocasia-amazonica' },
+    { q: 'What happens to mother of thousands after it flowers?', a: 'That plant dies', w: ['It doubles in size', 'It turns into a vine', 'Nothing changes'], why: 'It is monocarpic, so keep a few plantlets going.', link: 'mother-of-thousands' }
+  ] },
+  { name: 'Collector’s Eye', diff: 'Expert', title: 'Houseplant Botanist', qs: [
+    { q: 'Botanists moved snake plants from Sansevieria into which genus?', a: 'Dracaena', w: ['Aloe', 'Agave', 'Yucca'], why: 'Labels and the ASPCA still use the old name.', link: 'snake-plant' },
+    { q: 'African violets were moved into which genus in 2015?', a: 'Streptocarpus', w: ['Viola', 'Episcia', 'Begonia'], why: 'Tags and societies still use Saintpaulia too.', link: 'african-violet' },
+    { q: 'Most calatheas now belong to which genus?', a: 'Goeppertia', w: ['Maranta', 'Ctenanthe', 'Philodendron'], why: 'Labels use both names.', link: 'calathea-orbifolia' },
+    { q: 'What are the glossy “leaves” of a ZZ plant?', a: 'Leaflets on one long compound leaf', w: ['Separate leaves on a woody stem', 'Flower petals', 'Modified roots'], why: 'The compound leaf rises straight from the rhizome.', link: 'zz-plant' },
+    { q: 'What is the clear stripe on each string of pearls bead?', a: 'A leaf window that lets light inside the leaf', w: ['A scar from pests', 'A seed line', 'A crack from overwatering'], why: 'Each bead is a swollen, water-storing leaf.', link: 'string-of-pearls' },
+    { q: 'A sago palm is really...', a: 'A cycad, an ancient seed plant group', w: ['A true palm', 'A fern', 'A cactus'], why: 'Any part of it can poison pets.', link: 'sago-palm' },
+    { q: 'What water does a Venus flytrap need?', a: 'Rain, distilled or reverse-osmosis water', w: ['Softened tap water', 'Water with fertilizer', 'Sparkling water'], why: 'Tap water is safe only under about 90 ppm dissolved solids.', link: 'venus-flytrap' },
+    { q: 'What was found in marimo moss balls sold in 2021?', a: 'Invasive zebra mussels', w: ['Lead paint', 'Fungus gnats', 'Plastic cores'], why: 'If you find any, U.S. Fish & Wildlife says to freeze, boil or soak the ball, then bag it in the trash.', link: 'marimo' },
+    { q: 'The big-leaved plant often sold as bird of paradise is usually...', a: 'The white bird of paradise, Strelitzia nicolai', w: ['A banana', 'A canna lily', 'An orange-flowered S. reginae'], why: 'It grows much taller than S. reginae.', link: 'bird-of-paradise' },
+    { q: 'Under what name does NC State now list grape ivy?', a: 'Cissus alata', w: ['Hedera helix', 'Vitis vinifera', 'Parthenocissus tricuspidata'], why: 'Tags and the ASPCA still use Cissus rhombifolia.', link: 'grape-ivy' },
+    { q: 'What are the colorful “flowers” of crown of thorns?', a: 'Bracts around tiny true flowers', w: ['Petals of true flowers', 'Fruits', 'Spines that changed color'], why: 'Its relative the poinsettia works the same way.', link: 'crown-of-thorns' },
+    { q: 'Which family does Boston fern belong to?', a: 'Nephrolepidaceae (the sword fern family)', w: ['Polypodiaceae', 'Pteridaceae', 'Asparagaceae'], why: 'Asparagus fern is in Asparagaceae and is not a true fern.', link: 'boston-fern' },
+    { q: 'How did the prayer plant get its name?', a: 'Its leaves fold upright at night like hands in prayer', w: ['It flowers on Sundays', 'It grows near churches', 'Its leaves point down by day'], why: 'Calatheas, its close relatives, do the same.', link: 'prayer-plant' }
+  ] }
+];
+let hgQuiz = null;
+function hgQuizLink(id) {
+  if (/^learn:/.test(id)) { const t = id.slice(6), L = LEARN_TABS.find(x => x[0] === t); return L ? { href: '#/learn/' + t, label: 'Learn: ' + L[1].replace(/^\S+\s/, '') } : null; }
+  const p = P(id); return p ? { href: '#/plant/' + id, label: p.name } : null;
+}
+function renderQuiz(m) {
+  m.innerHTML = `<div class="view"><h1>🏅 Quiz levels</h1><p class="hg-lead">Four levels, from windowsill basics to a collector’s eye. Ten questions a round; pass with 8 to unlock the next level. Silver for 9, gold for 10. Your progress stays in this browser.</p>
+  <div id="hgQuiz" class="hg-kit"></div></div>`;
+  if (!hgQuiz) {
+    BT.setClasses({ btn: 'btn btn-s', table: 'hg-kit-table', prose: 'hg-kit-prose', row: 'hg-kit-row', label: 'hg-kit-label', select: 'hg-kit-select' });
+    hgQuiz = new BT.Quiz({ key: HG_QUIZ_KEY, app: 'Houseplant Guide', mount: 'hgQuiz', levels: HG_LEVELS, link: hgQuizLink, bonusTitle: 'Master of the Windowsill', pass: 8, size: 10 });
+  }
+  hgQuiz.render();
+}
 </script>
 <script data-file="js/checkup.js">
 // ═════════════════════════════════════════════════════════════════
@@ -3655,7 +4421,8 @@ function renderCuttings() {
   ${list.length ? list.map(c => { const pp = P(c.plant), next = CUT_STAGES.find(s => !c.stages[s[0]]); return `<div class="hg-sec mp-cut${c.failed ? ' failed' : ''}"><div class="mp-bar"><div><b>${esc(c.label || pp.name)}</b><br><span class="hg-note">${esc(pp.name)} · ${esc(HG.PROP[c.method] || c.method)} · started ${fmtDate(c.stages.start)} (${ago(daysSince(c.stages.start))})</span></div><button type="button" class="hg-ibtn" aria-label="Delete cutting" onclick="cutDel('${c.id}')">✕</button></div>
     <ol class="mp-steps">${CUT_STAGES.map(s => `<li class="${c.stages[s[0]] ? 'done' : ''}"><b>${s[1]}</b><span>${c.stages[s[0]] ? fmtDate(c.stages[s[0]]) : '–'}</span></li>`).join('')}</ol>
     <div class="hg-quick">${c.failed ? `<span class="chip chip-bad">Didn’t make it (${fmtDate(c.failed)})</span><button type="button" class="btn" onclick="cutFail('${c.id}')">Undo</button>` : `${next ? `<button type="button" class="btn btn-primary" onclick="cutNext('${c.id}')">Mark “${next[1]}” today</button>` : '<span class="chip chip-ok">🎉 Established</span>'}${next ? `<button type="button" class="btn" onclick="cutFail('${c.id}')">Didn’t make it</button>` : ''}${c.stages.potted && !c.added ? `<button type="button" class="btn" onclick="const it=myAdd('${c.plant}','${esc((c.label || '').replace(/'/g, ''))}');MY.cuttings.find(x=>x.id==='${c.id}').added=1;mySave();nav('#/mine/'+it.id)">➕ Add to collection</button>` : ''}`}</div></div>`; }).join('')
-    : '<div class="hg-empty">No cuttings yet. Start one to track it from cutting to established plant.</div>'}`;
+    : '<div class="hg-empty">No cuttings yet. Start one to track it from cutting to established plant.</div>'}
+  ${videoBox('rhs-propagate', '▶️ Video: propagating houseplants')}`;
 }
 function cardToggle(id) { const i = MYV.cards.indexOf(id); if (i >= 0) MYV.cards.splice(i, 1); else MYV.cards.push(id); mineRefresh(); }
 function careCard(p, nick) {
